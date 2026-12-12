@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学一 · 一天冲 120 分 | 零基础也能看懂的冲刺手册</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --panel:#ffffff; --ink:#141a24; --muted:#6b7280;
+    --line:#e7e2d8; --accent:#ff5a1f; --accent2:#ffb020; --navy:#0f1b2d;
+    --gs:#2563eb; --xd:#7c3aed; --gl:#059669;
+    --r:16px; --shadow:0 8px 26px rgba(20,26,36,.07);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;
+    font-family:system-ui,-apple-system,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+  .top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;
+    padding:10px 22px;background:rgba(246,244,239,.88);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);}
+  .logo{font-weight:800;font-size:15px;letter-spacing:.5px;display:flex;align-items:center;gap:8px;white-space:nowrap;}
+  .logo b{display:inline-flex;width:26px;height:26px;border-radius:8px;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:11px;}
+  .tprogress{flex:1;display:flex;align-items:center;gap:10px;min-width:120px;}
+  .tprogress .bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden;max-width:280px;}
+  .tprogress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.4s;}
+  .tprogress span{font-size:12px;color:var(--muted);white-space:nowrap;}
+  .timer{display:flex;align-items:center;gap:8px;}
+  .timer .clock{font-family:ui-monospace,Consolas,monospace;font-size:19px;font-weight:700;letter-spacing:1px;min-width:64px;text-align:center;}
+  .timer button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer;}
+  .timer button:hover{border-color:var(--accent);color:var(--accent);}
+  .timer .run{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .timer .run:hover{color:#fff;opacity:.9;}
+  .wrap{max-width:1120px;margin:0 auto;padding:24px 22px 90px;}
+
+  .hero{position:relative;overflow:hidden;border-radius:24px;padding:36px 36px 30px;color:#fff;
+    background:radial-gradient(900px 380px at 85% -20%,rgba(255,176,32,.34),transparent 60%),
+               linear-gradient(135deg,#0b1526 0%,#12233d 55%,#1b3557 100%);
+    box-shadow:0 20px 44px rgba(15,27,45,.28);}
+  .hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;
+    color:var(--accent2);font-weight:700;}
+  .hero h1{margin:10px 0 8px;font-size:32px;line-height:1.3;letter-spacing:.5px;}
+  .hero h1 em{font-style:normal;color:var(--accent2);}
+  .hero p{margin:0;max-width:700px;color:rgba(255,255,255,.82);font-size:14px;}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+  .hero .meta span{padding:6px 13px;border-radius:999px;font-size:12px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);}
+  .hero .go{display:inline-block;margin-top:20px;background:var(--accent);color:#fff;font-weight:700;
+    padding:10px 20px;border-radius:10px;font-size:14px;}
+  .hero .go:hover{filter:brightness(1.06);}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);}
+  .box h4{margin:0 0 6px;font-size:13px;}
+  .box p{margin:0;font-size:12.8px;color:var(--muted);}
+
+  h2.sec{font-size:21px;margin:40px 0 4px;display:flex;align-items:center;gap:10px;}
+  h2.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2));}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 16px;}
+
+  /* timeline */
+  .timeline{position:relative;margin-top:8px;}
+  .timeline::before{content:"";position:absolute;left:76px;top:10px;bottom:10px;width:2px;background:var(--line);}
+  .tblock{position:relative;display:flex;gap:18px;margin-bottom:14px;}
+  .tblock .time{flex:0 0 76px;text-align:right;padding-top:16px;font-family:ui-monospace,Consolas,monospace;
+    font-size:12px;color:var(--muted);line-height:1.4;}
+  .tblock .dot{position:relative;flex:0 0 14px;display:flex;justify-content:center;padding-top:22px;}
+  .tblock .dot i{width:12px;height:12px;border-radius:50%;background:var(--panel);border:3px solid var(--line);z-index:2;}
+  .tblock.active .dot i{border-color:var(--accent);box-shadow:0 0 0 5px rgba(255,90,31,.14);}
+  .tblock.done .dot i{background:var(--gl);border-color:var(--gl);}
+  .tblock .card{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;box-shadow:var(--shadow);}
+  .tblock.active .card{border-color:var(--accent);}
+  .tblock.done .card{opacity:.72;}
+  .tblock .card .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .tblock .card h4{margin:0;font-size:15.5px;}
+  .tblock .card .dur{font-size:11px;color:var(--accent);background:rgba(255,90,31,.09);padding:2px 8px;border-radius:999px;font-weight:600;}
+  .tblock .card .tasks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .tblock .card .tasks a{font-size:12px;padding:3px 9px;border-radius:7px;background:#f4f1ea;
+    border:1px solid var(--line);color:#475569;}
+  .tblock .card .tasks a:hover{border-color:var(--accent);color:var(--accent);}
+  .tblock .card .goal{margin:8px 0 0;font-size:12.5px;color:var(--muted);}
+  .tblock .card label{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap;}
+  .tblock .card input{accent-color:var(--gl);width:15px;height:15px;cursor:pointer;}
+
+  /* tiers */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .tier{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--tc,var(--muted));
+    border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);}
+  .tier h4{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px;}
+  .tier h4 span{font-size:11px;font-weight:700;color:#fff;background:var(--tc);border-radius:999px;padding:1px 9px;}
+  .tier p{margin:0 0 8px;font-size:12px;color:var(--muted);}
+  .tier ul{margin:0;padding-left:17px;font-size:12.6px;line-height:1.9;}
+  .tier li::marker{color:var(--tc);}
+
+  /* first aid */
+  .fa-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .fa{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);}
+  .fa .lab{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:1.5px;}
+  .fa h3{margin:4px 0 8px;font-size:17px;}
+  .fa .analogy{background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+    font-size:13px;color:#4b5563;margin-bottom:10px;}
+  .fa .analogy b{color:var(--ink);}
+  .fa p{margin:8px 0;font-size:13px;}
+  .fa .mini{background:#0f1b2d;color:#e7ecf7;border-radius:10px;padding:10px 12px;font-size:12.8px;margin-top:10px;line-height:1.9;}
+  .fa .mini b{color:var(--accent2);}
+  .fa table{width:100%;border-collapse:collapse;font-size:12.4px;background:#faf8f3;border-radius:10px;overflow:hidden;}
+  .fa td{padding:5px 9px;border-bottom:1px solid var(--line);}
+  .fa tr:last-child td{border-bottom:none;}
+  .fa figure{margin:10px 0 0;}
+  .fa svg{width:100%;height:auto;background:#faf8f3;border:1px solid var(--line);border-radius:10px;}
+
+  /* knowledge */
+  .subjectbar{display:flex;align-items:center;gap:10px;margin:30px 0 12px;}
+  .subjectbar h3{margin:0;font-size:17px;}
+  .subjectbar .dot{width:10px;height:10px;border-radius:50%;}
+  .subjectbar .pill{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:1px 9px;border-radius:999px;}
+  .kcard{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c,var(--accent));
+    border-radius:14px;padding:16px 18px;margin:12px 0;box-shadow:var(--shadow);scroll-margin-top:80px;}
+  .kcard.flash{animation:flash 1.2s ease;}
+  @keyframes flash{0%,100%{box-shadow:var(--shadow)}30%{box-shadow:0 0 0 4px rgba(255,90,31,.25)}}
+  .kcard .kh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .kcard .kh .id{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:var(--muted);
+    border:1px solid var(--line);border-radius:6px;padding:1px 6px;}
+  .kcard .kh h4{margin:0;font-size:15.5px;flex:1;min-width:180px;}
+  .kcard .kh .min{font-size:11px;color:var(--accent);font-weight:700;white-space:nowrap;}
+  .hook{background:linear-gradient(90deg,rgba(255,90,31,.07),rgba(255,176,32,.04));
+    border:1px solid rgba(255,90,31,.18);border-radius:10px;padding:9px 12px;font-size:12.8px;margin-bottom:10px;color:#3f4654;}
+  .hook b{color:var(--accent);margin-right:4px;}
+  .kcard .cols{display:grid;grid-template-columns:1fr 1.2fr 1.1fr;gap:12px;}
+  .kcard .cell{background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+  .kcard .cell h5{margin:0 0 5px;font-size:11px;color:var(--muted);letter-spacing:.5px;}
+  .kcard .cell p{margin:0;font-size:12.8px;}
+  .kcard .cell ul{margin:0;padding-left:15px;font-size:12.6px;line-height:1.85;}
+  .kcard .cell ol{margin:0;padding-left:17px;font-size:12.6px;line-height:1.85;}
+  .kcard .cell li::marker{color:var(--c,var(--accent));}
+  .kcard details{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;}
+  .kcard summary{cursor:pointer;padding:9px 12px;font-size:12.6px;font-weight:600;color:var(--accent);list-style:none;}
+  .kcard summary::-webkit-details-marker{display:none;}
+  .kcard summary::before{content:"▸ ";}
+  .kcard details[open] summary::before{content:"▾ ";}
+  .kcard .ex{padding:0 12px 12px;font-size:12.8px;}
+  .kcard .ex .q{margin:0 0 6px;padding:8px 10px;background:#f4f1ea;border-radius:8px;font-weight:600;}
+  .kcard .ex ol{margin:6px 0 0;padding-left:18px;}
+  .kcard .ex li{font-size:12.7px;line-height:1.8;}
+  .kcard .ex .ans{margin:6px 0 0;color:var(--gl);font-weight:700;}
+  .kcard .tail{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;}
+  .kcard .tail div{font-size:12.2px;padding:7px 11px;border-radius:8px;background:#faf8f3;
+    border:1px solid var(--line);flex:1;min-width:250px;color:#4b5563;}
+  .kcard .tail b{color:var(--c,var(--accent));}
+  .kcard .xblock{margin-top:10px;border:1px solid var(--line);border-radius:10px;
+    background:#fffdf9;padding:9px 12px;}
+  .kcard .xblock h5{margin:0 0 6px;font-size:12px;color:var(--c,var(--accent));letter-spacing:.5px;}
+  .kcard .xblock ol,.kcard .xblock ul{margin:0;padding-left:18px;}
+  .kcard .xblock li{font-size:12.7px;line-height:1.8;color:#374151;}
+  .kcard .xeg{margin-top:10px;border:1px dashed var(--line);border-radius:10px;background:#faf8f3;overflow:hidden;}
+  .kcard .xeg summary{padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--c,var(--accent));cursor:pointer;}
+  .kcard .xeg .ex{padding:0 12px 10px;}
+
+  .rel{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px;}
+  .rel>b{font-size:12px;color:var(--muted);margin-right:2px;}
+  .relchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;
+    border:1px solid var(--line);border-radius:8px;background:#faf8f3;color:#374151;}
+  .relchip:hover{border-color:var(--c,var(--accent));}
+  .relchip i{font-style:normal;font-size:10px;color:#fff;border-radius:4px;padding:0 5px;line-height:1.6;}
+  .relchip.pre i{background:#2563eb;}
+  .relchip.next i{background:#059669;}
+  .relchip.cmp i{background:#f59e0b;}
+  .relchip em{font-style:normal;font-size:11px;color:var(--muted);}
+  .real{margin-top:10px;border:1px solid var(--line);border-left:3px solid var(--c,var(--accent));
+    border-radius:10px;background:#fffdf9;padding:10px 12px;}
+  .real .rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;}
+  .real .rh span{font-size:11px;color:var(--accent);background:rgba(255,90,31,.09);
+    border-radius:999px;padding:1px 8px;}
+  .real .how{margin:6px 0 0;font-size:12.4px;color:#4b5563;}
+  .real details{margin-top:8px;border:none;background:transparent;border-radius:0;}
+  .real summary{padding:2px 0;font-size:12px;color:var(--accent);}
+  .real summary::before{content:"▸ ";}
+  .real details[open] summary::before{content:"▾ ";}
+  .real .ex{padding:6px 0 0;}
+  .real .ex .q{font-size:12.4px;}
+  .real .ex .ans{font-size:12.4px;margin:6px 0 0;}
+  .real .ex .ans b{color:var(--gl);}
+
+  .mapbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);}
+  .mapline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 0;
+    border-bottom:1px dashed var(--line);font-size:12.5px;}
+  .mapline:last-child{border-bottom:none;}
+  .mapline>b{flex:0 0 86px;font-size:12px;color:var(--muted);}
+  .mapline .node{background:#f4f1ea;border:1px solid var(--line);border-radius:7px;padding:2px 9px;}
+  .mapline i{font-style:normal;color:#b8b0a0;}
+  .note{font-size:12px;color:var(--muted);margin-top:8px;}
+
+  /* flashcards */
+  .flashwrap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .flip{perspective:900px;height:118px;cursor:pointer;}
+  .flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+  .flip.on .inner{transform:rotateY(180deg);}
+  .flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:12px 14px;
+    display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);}
+  .flip .face small{font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:4px;}
+  .flip .front b{font-size:14px;}
+  .flip .back{transform:rotateY(180deg);background:linear-gradient(135deg,#10233c,#1c3a5e);color:#fff;border-color:#1c3a5e;}
+  .flip .back small{color:rgba(255,255,255,.6);}
+  .flip .back b{font-size:14px;color:var(--accent2);}
+  .hint{font-size:12px;color:var(--muted);margin:8px 0 0;}
+
+  /* quiz */
+  .quiz{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);}
+  .qitem{padding:14px 0;border-bottom:1px dashed var(--line);}
+  .qitem:last-of-type{border-bottom:none;}
+  .qitem .qt{font-size:14px;font-weight:600;margin:0 0 8px;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;}
+  .opts label{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 8px;border-radius:8px;cursor:pointer;}
+  .opts label:hover{background:#faf8f3;}
+  .opts input{accent-color:var(--accent);}
+  .qitem.right .opts label.pick{background:rgba(5,150,105,.1);}
+  .qitem.wrong .opts label.pick{background:rgba(239,68,68,.1);}
+  .qitem .exp{display:none;margin:8px 0 0;font-size:12.5px;color:var(--muted);background:#faf8f3;border-radius:8px;padding:8px 10px;}
+  .qitem.show .exp{display:block;}
+  .quizbar{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap;}
+  .quizbar button{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:14px;font-weight:700;cursor:pointer;}
+  .quizbar button:hover{filter:brightness(1.05);}
+  .quizbar .score{font-size:14px;font-weight:700;}
+  .quizbar .tip{font-size:12px;color:var(--muted);}
+
+  .checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;font-size:13.5px;}
+  .checklist label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;}
+  .checklist input{margin-top:5px;accent-color:var(--gl);}
+  .foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);}
+
+  @media (max-width:900px){
+    .grid3,.flashwrap,.opts,.checklist,.tiers,.fa-grid{grid-template-columns:1fr;}
+    .kcard .cols{grid-template-columns:1fr;}
+    .tprogress{display:none;}
+    .hero{padding:26px 20px;}
+    .hero h1{font-size:24px;}
+    .wrap{padding:16px 14px 70px;}
+    .top{padding:8px 12px;gap:8px;}
+    .timeline::before{left:58px;}
+    .tblock .time{flex:0 0 58px;font-size:11px;}
+    .timer .clock{font-size:16px;min-width:54px;}
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><b>120</b>数学一 · 一天冲刺</div>
+  <div class="tprogress">
+    <div class="bar"><i id="pbar"></i></div>
+    <span id="ptext">0 / 9 时段</span>
+  </div>
+  <div class="timer">
+    <span class="clock" id="clock">25:00</span>
+    <button id="startBtn" class="run">开始</button>
+    <button id="resetBtn">重置</button>
+    <button id="modeBtn">休息 5 分</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="kicker">ONE-DAY BOOTCAMP · TARGET 120</div>
+    <h1>一天，把数学一<em>从看不懂</em>推到 120 分</h1>
+    <p>120 分不用学完所有内容，但必须把高频考点学「懂」而不是背结论。每个考点先讲生活化道理，再给公式、步骤，最后拆开每一步带你做一道题。零基础也能跟上；按 9 个时段执行，做完 12 道自测检验。</p>
+    <div class="meta">
+      <span>目标 120 分</span><span>9 个时段</span><span>29 张精讲卡</span><span>4 节零基础急救</span><span>12 题自测</span>
+    </div>
+    <a class="go" href="#schedule">从第一段开始</a>
+  </section>
+
+  <div class="grid3">
+    <div class="box"><h4>120 分怎么来</h4><p>选填 80 分拿 64 分，解答 70 分拿 56 分。也就是选填错 3~4 道，解答每题拿八成步骤分。</p></div>
+    <div class="box"><h4>先懂再做</h4><p>每个考点都配「打个比方」，先建立直觉，再背公式；看不懂公式时回到比方。</p></div>
+    <div class="box"><h4>不跟难题死磕</h4><p>单题超过 8 分钟先跳过；把时间留给能拿满的题，120 分靠稳定不靠超常发挥。</p></div>
+  </div>
+
+  <h2 class="sec" id="schedule">今天的时间表</h2>
+  <p class="sub">按本地时间自动高亮当前时段；完成一段勾选右侧方框，进度保存在浏览器里。</p>
+  <div class="timeline" id="timeline"></div>
+
+  <h2 class="sec">三档目标：你现在只需要冲到哪一档</h2>
+  <p class="sub">先保 70，再冲 100，最后补 120。时间不够就停在前一档，不要跳着学。</p>
+  <div class="tiers">
+    <div class="tier" style="--tc:#059669">
+      <h4><span>70</span>保底档</h4>
+      <p>只求过线，抓确定性最高的基础题。</p>
+      <ul>
+        <li>极限计算、导数与单调极值</li>
+        <li>不定积分、定积分对称性、变限积分</li>
+        <li>二重积分（直角与极坐标）</li>
+        <li>二阶常系数微分方程</li>
+        <li>方程组解的结构、特征值</li>
+        <li>二维随机变量、期望方差</li>
+      </ul>
+    </div>
+    <div class="tier" style="--tc:#2563eb">
+      <h4><span>100</span>稳定档</h4>
+      <p>选填少错，解答题能写出完整步骤。</p>
+      <ul>
+        <li>格林公式、高斯公式</li>
+        <li>幂级数收敛域与求和</li>
+        <li>二次型与正定判别</li>
+        <li>抽样分布、矩估计与最大似然</li>
+        <li>空间解析几何基础</li>
+        <li>定积分几何应用</li>
+      </ul>
+    </div>
+    <div class="tier" style="--tc:#ff5a1f">
+      <h4><span>120</span>冲刺档</h4>
+      <p>在稳定档上补齐低频点和步骤细节。</p>
+      <ul>
+        <li>中值定理证明第一问</li>
+        <li>三重积分（球坐标基础）</li>
+        <li>曲线曲面积分的方向与补面</li>
+        <li>傅里叶级数、斯托克斯公式基础</li>
+        <li>区间估计与假设检验判定</li>
+        <li>解答题写全「设、公式、代入、结论」</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec" id="firstaid">零基础急救包：先看懂「导数」和「积分」</h2>
+  <p class="sub">这四节看不懂，后面的公式都是死记。每节只讲一个核心想法，配一张图和一个小例子。</p>
+  <div class="fa-grid">
+    <div class="fa">
+      <div class="lab">LESSON 01</div>
+      <h3>导数：一瞬间的变化有多快</h3>
+      <div class="analogy"><b>打个比方：</b>你开车，仪表盘显示「当前车速 60」。这一瞬间的速度，就是位置对时间的导数。数学里，它是曲线上某一点<b>切线的斜率</b>。</div>
+      <p>平均速度 = 走过的距离 ÷ 花的时间。让时间间隔越来越小，平均速度就趋近于「这一瞬间」的速度，这就是导数。</p>
+      <div class="mini">
+        f′(x₀) = lim<sub>Δx→0</sub> [f(x₀+Δx) − f(x₀)] / Δx
+      </div>
+      <figure>
+        <svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="140" x2="320" y2="140" stroke="#c9c2b4" stroke-width="1.5"/>
+          <line x1="40" y1="15" x2="40" y2="145" stroke="#c9c2b4" stroke-width="1.5"/>
+          <path d="M45 135 C110 130 160 90 210 55 C250 30 290 25 315 22" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <line x1="120" y1="150" x2="260" y2="45" stroke="#ff5a1f" stroke-width="2"/>
+          <circle cx="190" cy="77" r="4.5" fill="#ff5a1f"/>
+          <text x="196" y="70" font-size="11" fill="#6b7280">切点</text>
+          <text x="255" y="60" font-size="11" fill="#ff5a1f">切线</text>
+          <text x="250" y="158" font-size="11" fill="#6b7280">x</text>
+          <text x="20" y="30" font-size="11" fill="#6b7280">y</text>
+        </svg>
+      </figure>
+      <div class="mini"><b>小例子：</b>f(x)=x² 在 x=3 的导数。先算平均变化率 [(3+h)²−9]/h = 6+h，再让 h→0，得到 <b>6</b>。意思是：在 x=3 附近，x 每增加一点，y 大约增加 6 倍那么多。</div>
+    </div>
+
+    <div class="fa">
+      <div class="lab">LESSON 02</div>
+      <h3>不定积分：倒着求导，别忘了 +C</h3>
+      <div class="analogy"><b>打个比方：</b>知道汽车每一刻的速度，想倒推它走过的路程。求导是「路程 → 速度」，不定积分就是「速度 → 路程」的反操作。</div>
+      <p>为什么结果后面要加 C？因为只知道速度，不知道<b>出发点</b>。出发点多走 5 公里，速度完全一样，所以所有原函数都差一个常数。</p>
+      <table>
+        <tr><td>∫xⁿdx = xⁿ⁺¹/(n+1) + C（n≠−1）</td><td>∫(1/x)dx = ln|x| + C</td></tr>
+        <tr><td>∫eˣdx = eˣ + C</td><td>∫sin x dx = −cos x + C</td></tr>
+        <tr><td>∫cos x dx = sin x + C</td><td>∫1/(1+x²)dx = arctan x + C</td></tr>
+      </table>
+      <div class="mini"><b>小例子：</b>∫(3x² + 2x + 1)dx。<br>逐项倒推：3x² 的原函数是 x³，2x 的原函数是 x²，1 的原函数是 x。<br>答案 <b>x³ + x² + x + C</b>。验算：把它求导，正好回到 3x²+2x+1。</div>
+    </div>
+
+    <div class="fa">
+      <div class="lab">LESSON 03</div>
+      <h3>凑微分：把式子「打包」塞进 d 里</h3>
+      <div class="analogy"><b>打个比方：</b>搬家时把小件装进箱子，再搬箱子。凑微分就是把一坨式子看成一个整体，记作 u，积分立刻变简单。</div>
+      <p>关键等式：<b>d(x²) = 2x dx</b>，所以看到 2x dx 就可以直接写成 d(x²)。同理 d(sin x)=cos x dx，d(ln x)=(1/x)dx。</p>
+      <div class="mini">
+        <b>例：</b>∫2x·e^(x²) dx<br>
+        把 2x dx 打包成 d(x²)：= ∫e^(x²) d(x²)<br>
+        令 u=x²，就是 ∫eᵘdu = eᵘ + C<br>
+        回代：<b>e^(x²) + C</b>
+      </div>
+      <p style="margin-top:10px"><b>换元法</b>是同一个思路的正式写法：令 u=x²+1，则 du=2x dx。<br>∫x√(x²+1)dx = ½∫√u du = ⅓u^(3/2)+C = <b>⅓(x²+1)^(3/2)+C</b>。</p>
+    </div>
+
+    <div class="fa">
+      <div class="lab">LESSON 04</div>
+      <h3>定积分：把无数细条加起来</h3>
+      <div class="analogy"><b>打个比方：</b>要算一块不规则地的面积，就把它切成无数条细长条，每条近似一个矩形：宽 dx，高 f(x)，面积 f(x)dx。把所有细条加起来，就是定积分。</div>
+      <p>所以定积分 = <b>高级的求和</b>。计算时用牛顿-莱布尼茨公式：先找一个原函数 F，再算 F(上端) − F(下端)。</p>
+      <figure>
+        <svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="140" x2="320" y2="140" stroke="#c9c2b4" stroke-width="1.5"/>
+          <line x1="40" y1="15" x2="40" y2="145" stroke="#c9c2b4" stroke-width="1.5"/>
+          <path d="M50 135 C120 130 180 80 300 55 L300 140 L50 140 Z" fill="rgba(37,99,235,.10)"/>
+          <path d="M50 135 C120 130 180 80 300 55" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <g fill="rgba(255,90,31,.35)" stroke="#ff5a1f" stroke-width=".8">
+            <rect x="60" y="128" width="14" height="12"/><rect x="88" y="125" width="14" height="15"/>
+            <rect x="116" y="119" width="14" height="21"/><rect x="144" y="111" width="14" height="29"/>
+            <rect x="172" y="101" width="14" height="39"/><rect x="200" y="92" width="14" height="48"/>
+            <rect x="228" y="82" width="14" height="58"/><rect x="256" y="72" width="14" height="68"/>
+            <rect x="284" y="62" width="14" height="78"/>
+          </g>
+          <text x="150" y="160" font-size="11" fill="#6b7280">每条宽 dx，高 f(x)</text>
+        </svg>
+      </figure>
+      <div class="mini"><b>小例子：</b>∫₀¹ x² dx。x² 的原函数是 x³/3，代入上下限：1/3 − 0 = <b>1/3</b>。<br><b>对称技巧：</b>奇函数在 [−a,a] 上积分为 0，比如 ∫₋₁¹x³dx = 0；偶函数则翻倍，∫₋₁¹x²dx = 2/3。</div>
+    </div>
+  </div>
+
+  <h2 class="sec" id="map">知识主线：先学什么，再学什么</h2>
+  <p class="sub">考点之间是有依赖的：不会极限就学不懂导数，不会求导就学不懂积分。沿箭头顺序学，遇到不懂的往前找。</p>
+  <div class="mapbox">
+    <div class="mapline"><b>高数 · 一元</b><span class="node">极限</span><i>→</i><span class="node">连续</span><i>→</i><span class="node">导数</span><i>→</i><span class="node">中值定理</span><i>→</i><span class="node">不定积分</span><i>→</i><span class="node">定积分</span><i>→</i><span class="node">微分方程</span></div>
+    <div class="mapline"><b>高数 · 多元</b><span class="node">偏导</span><i>→</i><span class="node">全微分</span><i>→</i><span class="node">多元极值</span><i>→</i><span class="node">二重积分</span><i>→</i><span class="node">三重积分</span><i>→</i><span class="node">曲线曲面积分</span></div>
+    <div class="mapline"><b>高数 · 级数</b><span class="node">数项级数判敛</span><i>→</i><span class="node">幂级数收敛域</span><i>→</i><span class="node">求和</span><i>→</i><span class="node">函数展开</span></div>
+    <div class="mapline"><b>线性代数</b><span class="node">行列式</span><i>→</i><span class="node">矩阵与秩</span><i>→</i><span class="node">向量组</span><i>→</i><span class="node">方程组</span><i>→</i><span class="node">特征值</span><i>→</i><span class="node">二次型</span></div>
+    <div class="mapline"><b>概率统计</b><span class="node">事件与概率</span><i>→</i><span class="node">一维分布</span><i>→</i><span class="node">二维分布</span><i>→</i><span class="node">数字特征</span><i>→</i><span class="node">抽样分布</span><i>→</i><span class="node">参数估计</span></div>
+  </div>
+  <p class="note">每张考点卡的「知识关联」会标出前置、延伸和易混点，点击可跳转。</p>
+
+  <h2 class="sec" id="cards">29 个考点精讲</h2>
+  <p class="sub">每张卡的顺序：打个比方 → 核心原理 → 必背结论 → 解题步骤 → 手把手例题 → 知识关联 → 真题怎么考。真题原型按公开真题的题型与分值改编，保留考法，请以官方真题为准。</p>
+
+  <div id="knowledge"></div>
+
+  <h2 class="sec" id="flash">考前闪卡：点一下翻面</h2>
+  <p class="sub">睡前、排队、进考场前反复翻。看到正面能说出背面，才算记住。</p>
+  <div class="flashwrap" id="flashwrap"></div>
+  <p class="hint">建议：先遮住背面自问，答不出再翻；连续答对 3 次就跳过。</p>
+
+  <h2 class="sec" id="quiz">12 题自测：现在能拿几分</h2>
+  <p class="sub">题目来自上面的精讲卡。9 题及格；错题回到对应卡片，把例题再做一遍。</p>
+  <div class="quiz" id="quiz"></div>
+
+  <h2 class="sec">最后一小时：进考场前只做这些</h2>
+  <div class="box">
+    <div class="checklist">
+      <label><input type="checkbox"> 默写等价无穷小 8 条、泰勒 5 式</label>
+      <label><input type="checkbox"> 默写基本积分表（含 +C）</label>
+      <label><input type="checkbox"> 默写格林、高斯公式（含方向）</label>
+      <label><input type="checkbox"> 默写一阶线性通解、二阶共振特解形式</label>
+      <label><input type="checkbox"> 默写 |A*|、可对角化条件、正定判别</label>
+      <label><input type="checkbox"> 默写三大抽样分布与置信区间公式</label>
+      <label><input type="checkbox"> 回看今天做错的题，只看错因</label>
+      <label><input type="checkbox"> 检查准考证、身份证、文具，定好闹钟</label>
+    </div>
+  </div>
+
+  <div class="foot">
+    说明：本页是应试向的一天冲刺方案，目标 120 分，覆盖数学一高频考点；不替代系统复习。分值与题型结构以当年官方大纲为准；例题为真题题型改编，用于讲清方法。
+  </div>
+</div>
+
+<script src="extra.js"></script>
+<script src="extra-deep.js"></script>
+<script src="extra-deep-g2.js"></script>
+<script src="extra-deep-x.js"></script>
+<script src="extra-deep-h.js"></script>
+<script>
+const SUBJ = {
+  gs:{name:'高等数学', color:'var(--gs)', cls:'gs', note:'约 56%，约 82 分'},
+  xd:{name:'线性代数', color:'var(--xd)', cls:'xd', note:'约 22%，约 34 分'},
+  gl:{name:'概率统计', color:'var(--gl)', cls:'gl', note:'约 22%，约 34 分'}
+};
+
+const CARDS = [
+  {id:'h1', subj:'gs', part:'高数 · 极限与一元微分', t:'极限七种未定式', min:12,
+   hook:'极限就是看「无限靠近」时函数值趋向谁，不需要真的到达。像走近一扇门，不必穿过去。',
+   p:'七种未定式最后只归为 0/0 和 ∞/∞ 两类。乘除因子直接换等价无穷小；加减项先合并，再用泰勒展开到与分母同阶；洛必达是最后手段，且每次用前都要验证仍是未定式。',
+   f:['0/0：乘除因子可换等价无穷小','1^∞：e^{lim v(u−1)}','∞/∞：分子分母同除最高阶','洛必达：lim f/g = lim f′/g′（仍为未定式时）'],
+   s:['代入，判断是哪种未定式','能约分、有理化、通分的先做','乘除因子换成等价无穷小','加减项用泰勒展开到同阶','仍不行再用洛必达，每步验证'],
+   ex:{q:'求 lim(x→0) [1/x² − 1/(x sin x)]', a:['通分：(sin x − x)/(x² sin x)。','分子用泰勒：sin x − x ~ −x³/6。','分母：x² sin x ~ x²·x = x³。','约掉 x³，得到 −1/6。']},
+   pit:'加减中不能直接换等价无穷小，例如 sin x − x 不能写成 x − x = 0，必须用泰勒。',
+   var:'常见变式：含根号先有理化；含变限积分先洛必达再等价；含 1^∞ 先取对数或套 e^{lim v(u−1)}。'},
+
+  {id:'h2', subj:'gs', part:'高数 · 极限与一元微分', t:'数列极限：夹逼与定积分定义', min:7,
+   hook:'数列是一串离散的点，不能求导。它的极限只能靠「两边夹住」或者「凑成一个积分」。',
+   p:'n 项和型的极限，想办法提出 1/n、把第 k 项写成 k/n 的函数，就变成 ∫₀¹；递推型先证明单调有界，再设极限为 A 解方程。',
+   f:['lim (1/n)Σf(k/n) = ∫₀¹ f(x)dx','夹逼：aₙ ≤ bₙ ≤ cₙ，两端同极限','单调有界 ⇒ 收敛','递推：设极限 A，解 A = f(A)'],
+   s:['先判断是 n 项和还是递推式','n 项和：提 1/n，凑 k/n','递推：先证单调有界','设 A 代入递推式解出极限'],
+   ex:{q:'求 lim(n→∞) (1/n)[sin(π/n) + sin(2π/n) + … + sin(nπ/n)]', a:['原式 = (1/n)Σ sin(kπ/n)，符合定积分定义。','对应 ∫₀¹ sin(πx)dx。','原函数：−cos(πx)/π。','代入 0 和 1：−cosπ/π + cos0/π = 2/π。']},
+   pit:'定积分定义必须提出 1/n 且函数只含 k/n；递推数列必须先证明极限存在，不能直接设 A。',
+   var:'另一种考法：n 次根号下若干项相乘，先取对数，再用夹逼或积分定义。'},
+
+  {id:'h3', subj:'gs', part:'高数 · 极限与一元微分', t:'导数定义与可导判定', min:8,
+   hook:'导数就是曲线在这一点的切线斜率，也是这一瞬间的变化速度。',
+   p:'把平均变化率 [f(x₀+h)−f(x₀)]/h 的 h 推向 0，得到的极限就是导数。分段点要看左右导数是否相等；可导一定连续，连续不一定可导。',
+   f:['f′(x₀) = lim(h→0) [f(x₀+h)−f(x₀)]/h','可导 ⇔ 左右导数存在且相等','可导 ⇒ 连续；连续 ⇏ 可导','|x| 在 0 连续但不可导'],
+   s:['在分段点写出增量比','分别求左导数与右导数','相等才可导，不等则不可导','抽象函数用定义凑出标准形式'],
+   ex:{q:'设 f(x)=x²sin(1/x)（x≠0），f(0)=0，判断在 0 是否可导', a:['f′(0)=lim [x²sin(1/x)−0]/x = lim x sin(1/x)。','sin(1/x) 有界，x→0，故极限为 0。','所以 f 在 0 可导，且 f′(0)=0。','但 x≠0 时 f′(x)=2x sin(1/x)−cos(1/x)，x→0 时极限不存在，故导函数不连续。']},
+   pit:'「可导」和「导函数连续」是两件事；含绝对值的点要先找零点再分左右。',
+   var:'常见变式：给 f(x)=|g(x)|，在 g(x₀)=0 处判断可导性，必须用定义算左右导数。'},
+
+  {id:'h4', subj:'gs', part:'高数 · 极限与一元微分', t:'求导四件套：复合、隐函数、参数方程、幂指', min:10,
+   hook:'复合求导像拆快递：先拆最外层，再拆里层，一层层乘上去（链式法则）。',
+   p:'四种结构各有固定处理：复合函数用链式；隐函数把 y 看成 x 的函数再解出 y′；参数方程用 y′(t)/x′(t)；幂指函数先取对数或写成 e^{v ln u}。',
+   f:['{f[g(x)]}′ = f′(g)·g′','隐函数 F(x,y)=0：y′=−Fₓ/F_y','参数方程：dy/dx=y′(t)/x′(t)','u^v = e^{v ln u}'],
+   s:['先识别结构属于哪一类','复合：由外向内逐层求导相乘','隐函数：两边对 x 求导后解出 y′','参数方程：先算 x′(t)、y′(t) 再相除','幂指：取对数或改写成 e 的指数'],
+   ex:{q:'设 x = t − ln(1+t)，y = t³，求 dy/dx', a:['先求 x′(t)=1−1/(1+t)=t/(1+t)。','再求 y′(t)=3t²。','相除：dy/dx = 3t² ÷ [t/(1+t)] = 3t(1+t)。','若还要求二阶导，把 3t(1+t) 对 t 求导，再除以 x′(t)。']},
+   pit:'参数方程的二阶导不是直接对 t 求两次；隐函数求二阶导时 y 仍要再求导；幂指函数不能套 xⁿ 公式。',
+   var:'变式：反函数求导 dx/dy=1/(dy/dx)；对数求导法适合多个因子相乘除的函数。'},
+
+  {id:'h5', subj:'gs', part:'高数 · 极限与一元微分', t:'中值定理与辅助函数', min:12,
+   hook:'罗尔定理像两个人站在同样高度，中间必然有一个瞬间是平的（切线水平）。',
+   p:'证明题的固定套路：把要证的结论移项，凑成「某个函数 F′(ξ)=0」，再验证 F 在两个端点相等，用罗尔定理。关键是构造出 F。',
+   f:['罗尔：闭连续、开可导、端点相等 ⇒ ∃ξ，f′(ξ)=0','拉格朗日：f(b)−f(a)=f′(ξ)(b−a)','柯西：[f(b)−f(a)]/[g(b)−g(a)] = f′(ξ)/g′(ξ)','常见构造：要证 f′(ξ)=k，取 F=f−kx'],
+   s:['把结论改写成 F′(ξ)=0','反推 F（积分，或乘积分因子）','验证 F 两端点值相等','用罗尔定理得结论'],
+   ex:{q:'f 在 [0,1] 连续、(0,1) 可导，f(0)=0，f(1)=1，证明存在 ξ 使 f′(ξ)=1', a:['结论 f′(ξ)=1 移项为 f′(ξ)−1=0。','构造 g(x)=f(x)−x。','g(0)=0−0=0，g(1)=1−1=0，两端相等。','g 满足罗尔定理条件，故存在 ξ 使 g′(ξ)=0。','即 f′(ξ)−1=0，所以 f′(ξ)=1。']},
+   pit:'用罗尔定理必须写全三个条件；辅助函数构造错是最常见失分；开区间结论不能写成闭区间。',
+   var:'双中值问题：在中间点 c 分段，对 [a,c] 和 [c,b] 各用一次拉格朗日，再相乘或相加。'},
+
+  {id:'h6', subj:'gs', part:'高数 · 极限与一元微分', t:'单调、极值、凹凸与最值', min:8,
+   hook:'导数正就是上坡，导数为负就是下坡；坡顶就是极大值点。二阶导管「弯的方向」。',
+   p:'先求定义域，再求 f′ 和 f″，因式分解找驻点和不可导点，列表判断符号，最后写单调区间、极值、凹凸区间与拐点。',
+   f:['f′>0 增，f′<0 减','f′ 由正变负 ⇒ 极大；由负变正 ⇒ 极小','f″>0 凹，f″<0 凸，变号点为拐点','闭区间最值：比较驻点、不可导点、端点'],
+   s:['求定义域','求 f′ 并因式分解','列表判断 f′ 符号','求 f″ 判断凹凸与拐点','比较候选点写出最值'],
+   ex:{q:'求 f(x)=x³−3x²+1 的极值与凹凸区间', a:['f′(x)=3x²−6x=3x(x−2)，驻点 x=0、2。','符号：x<0 正，0<x<2 负，x>2 正。','极大 f(0)=1，极小 f(2)=−3。','f″=6x−6，x<1 时凸，x>1 时凹。','拐点坐标 (1,−1)。']},
+   pit:'极值点不一定是驻点，例如 |x| 在 0；拐点必须写坐标，且要确认 f″ 左右变号。',
+   var:'变式：含参数讨论极值个数；证明不等式时把最值作为工具。'},
+
+  {id:'h7', subj:'gs', part:'高数 · 一元积分与微分方程', t:'不定积分：倒着求导的三种武器', min:15,
+   hook:'不定积分就是「倒着求导」。知道速度找路程，但不知道出发点，所以结果要 +C。',
+   p:'核心只有三招：凑微分（把一坨式子打包进 d）、换元（换一把尺子量）、分部（把难积的部分转移到另一边）。所有技巧都是把式子变成基本积分表里的样子。',
+   f:['∫xⁿdx = xⁿ⁺¹/(n+1)+C（n≠−1）','∫(1/x)dx = ln|x|+C','∫eˣdx = eˣ+C，∫sin x dx = −cos x+C','凑微分：2x dx = d(x²)','分部：∫u dv = uv − ∫v du'],
+   s:['先看能不能直接查基本积分表','能凑成 f(φ)φ′ 的就凑微分','根式或复杂整体用换元，换完记得回代','两类不同函数相乘用分部，「反对幂指三」前者当 u','最后检查：求导能否回到原式'],
+   ex:{q:'求 ∫(3x² + 2x + 1)dx', a:['逐项倒推：3x² 的原函数是 x³。','2x 的原函数是 x²。','1 的原函数是 x。','合并并加常数：x³ + x² + x + C。','验算：求导得 3x²+2x+1，正确。']},
+   pit:'漏写 +C 直接扣分；换元后忘记把 t 换回 x；分部时 u 选错会越积越复杂。',
+   var:'凑微分示例：∫2x e^(x²)dx = e^(x²)+C；分部示例：∫x eˣdx = (x−1)eˣ+C。'},
+
+  {id:'h8', subj:'gs', part:'高数 · 一元积分与微分方程', t:'定积分对称性与变限积分', min:12,
+   hook:'定积分是曲线下的面积。区间左右对称时，正面积和负面积会抵消，这是最快的偷懒办法。',
+   p:'定积分用牛顿-莱布尼茨公式：先找原函数 F，再算 F(b)−F(a)。计算前先看区间是否对称、函数是否奇偶，能消掉一半；变限积分求导则把上限代入被积函数再乘上限导数。',
+   f:['∫ₐᵇf(x)dx = F(b)−F(a)','奇函数在 [−a,a] 积分为 0，偶函数为 2∫₀ᵃ','∫₀ᵃf(x)dx = ∫₀ᵃf(a−x)dx','d/dx ∫ₐ^{φ(x)}f(t)dt = f(φ(x))φ′(x)'],
+   s:['先看区间对称性和奇偶性','拆出奇函数部分直接写 0','剩下的用原函数或换元计算','变限积分先确认被积函数不含 x，再套求导公式'],
+   ex:{q:'计算 ∫₋₁¹ (x³cos x + √(1−x²)) dx', a:['拆成两项：x³cos x 与 √(1−x²)。','x³cos x 是奇函数，在对称区间积分为 0。','√(1−x²) 是偶函数，等于 2∫₀¹√(1−x²)dx。','∫₀¹√(1−x²)dx 是单位圆四分之一的面积，为 π/4。','所以结果是 2×π/4 = π/2。']},
+   pit:'只有区间对称才能用奇偶性；被积函数含 x 时不能直接对变限积分求导，要先换元。',
+   var:'变式：lim [∫₀ˣsin(t²)dt]/x³，洛必达后分子 sin(x²)~x²，分母 3x²，极限 1/3。'},
+
+  {id:'h9', subj:'gs', part:'高数 · 一元积分与微分方程', t:'定积分应用与反常积分', min:8,
+   hook:'旋转体就是把曲线下的薄片绕轴转一圈，扫出来的体积是 π∫f²dx。',
+   p:'几何应用先画图找交点，再选积分变量写微元。反常积分先判断瑕点和无穷限，拆成几段，每段都收敛才算收敛；与 p 积分比阶最快。',
+   f:['绕 x 轴：V = π∫f²dx','绕 y 轴柱壳：V = 2π∫x f dx','弧长：∫√(1+y′²)dx','∫₁^∞dx/x^p：p>1 收敛','∫₀¹dx/x^p：p<1 收敛'],
+   s:['画图找交点与边界','选择积分变量并写微元','定上下限积分','反常积分先拆瑕点、再比阶'],
+   ex:{q:'y=x² 与 x 轴、x=1 围成的图形绕 x 轴旋转，求体积', a:['旋转体体积公式 V=π∫f²dx。','这里 f(x)=x²，区间 [0,1]。','V=π∫₀¹(x²)²dx=π∫₀¹x⁴dx。','∫x⁴dx=x⁵/5，代入得 π/5。']},
+   pit:'两曲线围成的面积要分段；绕 y 轴用柱壳法时半径是 x，别写成 f(x)。',
+   var:'变式：求两条曲线围成的面积，先解交点确定积分限，再用上曲线减下曲线。'},
+
+  {id:'h10', subj:'gs', part:'高数 · 一元积分与微分方程', t:'微分方程：一阶线性与二阶常系数', min:12,
+   hook:'微分方程就是含导数的方程，解它等于找出「满足某个变化规律的原函数」。',
+   p:'先识别类型：一阶线性直接用积分因子公式；二阶常系数先解特征方程写齐次通解，再根据右端项设特解。右端指数里的 λ 若是特征根，特解要多乘一个 x（共振）。',
+   f:['y′+Py=Q ⇒ y=e^{−∫P}(∫Qe^{∫P}dx+C)','r₁≠r₂：y=C₁e^{r₁x}+C₂e^{r₂x}','重根：y=(C₁+C₂x)e^{rx}','右端 e^{λx}P_m：特解 x^k e^{λx}Q_m，k 为 λ 的重数'],
+   s:['识别方程类型','一阶线性：算 ∫P、∫Qe^{∫P}','二阶：写特征方程求根','按右端项设特解，注意是否共振','通解 = 齐次通解 + 特解'],
+   ex:{q:'求 y″ − 3y′ + 2y = eˣ 的通解', a:['特征方程 r²−3r+2=0，根 r=1、2。','齐次通解：C₁eˣ + C₂e^{2x}。','右端 λ=1 是单根，所以特解设为 Axeˣ（共振，多乘一个 x）。','代入原方程：化简得 −Aeˣ = eˣ，故 A=−1。','通解：y=C₁eˣ+C₂e^{2x}−xeˣ。']},
+   pit:'忘记共振乘 x 是最常见错误；特解多项式的次数要与右端一致；常数 C 要通过初值确定。',
+   var:'欧拉方程 x²y″+pxy′+qy=0，令 x=eᵗ 化为常系数方程。'},
+
+  {id:'h11', subj:'gs', part:'高数 · 多元与空间', t:'空间解析几何速记', min:6,
+   hook:'平面是一张纸，法向量是垂直于纸的箭头；直线是一支箭，方向向量就是箭头的方向。',
+   p:'平面用点法式：已知一点和法向量 n，则 n·(r−r₀)=0。直线用点向式。判断平行垂直、求夹角，全部转成向量运算：点积管角度，叉积管面积。',
+   f:['平面：A(x−x₀)+B(y−y₀)+C(z−z₀)=0，n=(A,B,C)','直线：(x−x₀)/l=(y−y₀)/m=(z−z₀)/n','线面角：sinθ=|n·s|/(|n||s|)','面面角：cosθ=|n₁·n₂|/(|n₁||n₂|)'],
+   s:['找平面的法向量或直线的方向向量','套点法式或点向式','位置关系看向量平行、垂直','夹角用点积，注意线面角用 sin'],
+   ex:{q:'求过点 (1,0,2) 且垂直于向量 (2,−1,3) 的平面方程', a:['所求平面的法向量就是 (2,−1,3)。','套点法式：2(x−1)−1(y−0)+3(z−2)=0。','展开：2x−2−y+3z−6=0。','整理：2x−y+3z−8=0。']},
+   pit:'线面角用 sin 不是 cos；两平面垂直是法向量点积为 0；直线在平面内要同时满足方向向量垂直法向量且点在平面上。',
+   var:'距离公式：点到平面距离 d=|Ax₀+By₀+Cz₀+D|/√(A²+B²+C²)。'},
+
+  {id:'h12', subj:'gs', part:'高数 · 多元与空间', t:'偏导、可微与复合隐函数', min:10,
+   hook:'偏导就是「只让一个变量动，其他变量冻结」，像只调一个旋钮，其他旋钮不动。',
+   p:'偏导存在不代表可微；可微要求全增量减去线性主部后是 ρ 的高阶无穷小。复合函数求导画变量关系树：每条路径相乘，同层路径相加。隐函数用公式 zₓ=−Fₓ/F_z 最快。',
+   f:['可微：Δz=AΔx+BΔy+o(ρ)','z=f(u,v)：zₓ=f_u·uₓ + f_v·vₓ','隐函数 F(x,y,z)=0：zₓ=−Fₓ/F_z','全微分：dz=zₓdx+z_ydy'],
+   s:['先画变量依赖关系树','每条路径相乘，同层相加','隐函数移项成 F=0 后套公式','求二阶偏导时，中间变量继续求导'],
+   ex:{q:'设 z=z(x,y) 由 eᶻ − xyz = 0 确定，求 zₓ', a:['令 F(x,y,z)=eᶻ−xyz。','对 x 求偏导（y、z 视为常数）：Fₓ=−yz。','对 z 求偏导：F_z=eᶻ−xy。','套公式：zₓ=−Fₓ/F_z=yz/(eᶻ−xy)。']},
+   pit:'偏导存在推不出可微；隐函数中 z 是 x、y 的函数，求二阶导时 z 还要继续求导。',
+   var:'变式：z=f(x²+y², xy)，先设 u=x²+y²、v=xy，再用链式法则。'},
+
+  {id:'h13', subj:'gs', part:'高数 · 多元与空间', t:'方向导数、梯度与多元极值', min:8,
+   hook:'梯度指向「最陡的上坡方向」，方向导数就是沿某个方向的坡度。',
+   p:'方向导数等于梯度与单位方向向量的点积。无条件极值先求驻点，再用 AC−B² 判别；条件极值用拉格朗日乘数法，把约束乘一个 λ 加进目标函数。',
+   f:['grad f=(fₓ,f_y)，∂f/∂l=grad f·e_l','A=fₓₓ，B=fₓy，C=f_yy','AC−B²>0 有极值（A>0 极小，A<0 极大）','拉格朗日：L=f+λφ，各偏导为 0'],
+   s:['求梯度，方向向量单位化','点积得方向导数','极值先解 fₓ=f_y=0 找驻点','用 AC−B² 判别，条件极值用拉格朗日'],
+   ex:{q:'f=x²+y² 在点 (1,1) 沿方向 (1,1) 的方向导数', a:['梯度 grad f=(2x,2y)，在 (1,1) 为 (2,2)。','方向 (1,1) 单位化：(1/√2, 1/√2)。','点积：2·(1/√2)+2·(1/√2)=4/√2。','化简得 2√2。']},
+   pit:'方向向量必须单位化；AC−B²=0 时判别法失效；条件极值别漏约束方程。',
+   var:'条件极值示例：x+y=1 下求 xy 的最大值，L=xy+λ(x+y−1)，得 x=y=1/2，最大值 1/4。'},
+
+  {id:'h14', subj:'gs', part:'高数 · 多元与空间', t:'二重积分：极坐标、换序、对称', min:12,
+   hook:'二重积分是把平面区域切成小方格，每格高度 f(x,y)，把所有小柱子的体积加起来。',
+   p:'先画区域，再选坐标系和积分次序。圆域、环域、扇形优先极坐标；区域关于坐标轴对称时，奇函数部分直接为 0；关于 y=x 对称可用轮换对称。',
+   f:['直角坐标：∫dx∫f dy，可交换次序','极坐标：dxdy=r dr dθ，x=r cosθ，y=r sinθ','关于 y 轴对称，x 的奇函数积分为 0','D 关于 y=x 对称：∬f(x,y)=∬f(y,x)'],
+   s:['画区域，写出边界曲线','选择先积的变量，确定上下限','圆域改用极坐标，别漏 r','用对称性先抵消再计算'],
+   ex:{q:'计算 ∬_D e^{−(x²+y²)}dxdy，D 为 x²+y²≤1 的第一象限部分', a:['区域是四分之一圆，用极坐标。','θ 从 0 到 π/2，r 从 0 到 1，dxdy=r dr dθ。','原式 = ∫₀^{π/2}dθ ∫₀¹ e^{−r²}·r dr。','内层：∫₀¹e^{−r²}r dr = (1−e⁻¹)/2。','外层乘 π/2，得 π/4(1−e⁻¹)。']},
+   pit:'极坐标别漏 r；交换积分次序必须重新画区域，上下限会变。',
+   var:'变式：被积函数含 x²+y² 或区域是圆环，优先极坐标；被积函数可分离时拆成两个定积分相乘。'},
+
+  {id:'h15', subj:'gs', part:'高数 · 多元与空间', t:'三重积分：柱坐标、球坐标与截面', min:8,
+   hook:'三重积分可以理解为：给空间物体每一点赋一个密度，求整个物体的总质量。',
+   p:'看区域形状选坐标：有 x²+y² 用柱坐标，有 x²+y²+z² 用球坐标。定限用「投影穿线」：先投影到 xOy 平面，再沿 z 方向穿过区域。',
+   f:['柱坐标：dV=r dr dθ dz','球坐标：dV=r² sinφ dr dφ dθ','截面法（先二后一）：∫dz ∬_{D_z} f dxdy'],
+   s:['判断区域是柱、球还是锥','选择坐标系','投影到坐标面，穿线定上下限','按次序积分'],
+   ex:{q:'计算 ∭_Ω (x²+y²+z²)dV，Ω 为单位球', a:['区域是球，被积函数含 x²+y²+z²，用球坐标。','dV=r²sinφ dr dφ dθ，被积函数就是 r²。','积分 = ∫₀^{2π}dθ · ∫₀^π sinφ dφ · ∫₀¹ r⁴dr。','三个积分分别为 2π、2、1/5。','相乘得 4π/5。']},
+   pit:'球坐标的 φ 是极角，范围 0 到 π，雅可比是 r²sinφ；柱坐标别漏 r。',
+   var:'变式：圆锥区域 z=√(x²+y²) 与平面 z=1 围成，用柱坐标或球坐标都行，球坐标更省力。'},
+
+  {id:'h16', subj:'gs', part:'高数 · 曲线曲面与级数', t:'曲线积分与格林公式', min:10,
+   hook:'格林公式：沿着区域边界走一圈的「环流」，等于区域内部每一点旋转强度的总和。',
+   p:'第一类曲线积分与方向无关，第二类与方向有关。闭曲线首选格林公式，把线积分变成二重积分；L 必须取正向（逆时针）。有奇点要挖洞。',
+   f:['第一类：∫_L f ds，ds=√(x′²+y′²)dt','第二类：∫_L Pdx+Qdy','格林：∮_L Pdx+Qdy = ∬_D (Qₓ−P_y)dxdy','路径无关：Qₓ=P_y（单连通区域）'],
+   s:['判断第一类还是第二类','闭曲线直接用格林公式','非闭曲线补一条线成闭，再减去补线部分','检查区域是否有奇点'],
+   ex:{q:'计算 ∮_L xdy − ydx，L 为单位圆正向', a:['对照 ∫Pdx+Qdy，得 P=−y，Q=x。','计算 Qₓ−P_y=1−(−1)=2。','由格林公式，积分 = ∬_D 2 dxdy。','区域是单位圆，面积 π，故结果为 2π。']},
+   pit:'格林公式要求 L 正向且区域内无奇点；补线时方向要协调，否则符号会反。',
+   var:'变式：判断积分是否与路径无关，若 Qₓ=P_y 则选最简单的折线路径计算。'},
+
+  {id:'h17', subj:'gs', part:'高数 · 曲线曲面与级数', t:'曲面积分与高斯公式', min:10,
+   hook:'高斯公式：穿出一个闭合曲面的总流量，等于内部所有「源头」的强度之和。',
+   p:'第一类曲面积分投影算 dS，第二类看曲面方向。闭曲面首选高斯公式，把曲面积分变成三重积分；非闭曲面补面后再用。散度就是流量源头强度。',
+   f:['dS=√(1+zₓ²+z_y²)dxdy','高斯：∯_Σ Pdydz+Qdzdx+Rdxdy = ∭_Ω(Pₓ+Q_y+R_z)dV','散度 div F=Pₓ+Q_y+R_z','高斯要求曲面取外侧'],
+   s:['判断第一类还是第二类，确认方向','闭曲面直接用高斯公式','非闭曲面补面成闭，再减补面','计算散度与三重积分'],
+   ex:{q:'计算 ∯_Σ xdydz + ydzdx + zdxdy，Σ 为球面 x²+y²+z²=R² 外侧', a:['P=x，Q=y，R=z。','散度 = Pₓ+Q_y+R_z = 1+1+1=3。','由高斯公式，积分 = ∭_Ω 3 dV = 3·体积。','球体积 4πR³/3，故结果为 4πR³。']},
+   pit:'高斯公式必须取外侧；补面时内侧面要加负号；第二类曲面积分的方向由法向量决定。',
+   var:'变式：曲面不闭合（如半球面），补上底面圆盘后用高斯，再减去底面的积分。'},
+
+  {id:'h18', subj:'gs', part:'高数 · 曲线曲面与级数', t:'级数判敛与幂级数收敛域', min:10,
+   hook:'级数就是无穷多个数相加。判敛就是看：一直加下去，总和会不会爆掉。',
+   p:'正项级数先看通项是否趋于 0，再等价找阶与 p 级数比较；含阶乘或 n 次方用比值、根值法。幂级数先算收敛半径，再单独把两个端点代入判敛。',
+   f:['p 级数：Σ1/n^p 收敛 ⇔ p>1','比值：lim uₙ₊₁/uₙ=ρ<1 收敛，ρ>1 发散','R=1/lim|aₙ₊₁/aₙ|','收敛域 = 开区间 + 端点判定'],
+   s:['通项不趋于 0，直接发散','等价化简，找 1/n^p 的阶','含阶乘用比值，含 n 次方用根值','幂级数算 R 后代两个端点'],
+   ex:{q:'求 Σ(x−1)ⁿ/(n·3ⁿ) 的收敛域', a:['令 t=x−1，这是标准幂级数。','系数 aₙ=1/(n·3ⁿ)，R=3。','t=3 时变为 Σ1/n，调和级数，发散。','t=−3 时变为 Σ(−1)ⁿ/n，交错级数，收敛。','故 t∈[−3,3)，即 x∈[−2,4)。']},
+   pit:'端点必须单独判；缺项级数不能直接套系数比值公式；ρ=1 时比值法失效。',
+   var:'变式：缺项幂级数（如只含 x²ⁿ）直接用比值法解 |x| 的范围。'},
+
+  {id:'h19', subj:'gs', part:'高数 · 曲线曲面与级数', t:'幂级数求和与函数展开', min:12,
+   hook:'幂级数长得像无限长的多项式，它其实是某个函数的「另一种写法」。',
+   p:'求和的核心是：先求导或先积分，把系数变成 n 或 1/n，凑成几何级数 1/(1−x)，最后再还原。展开则反过来，从已知公式出发做变量替换、求导或积分。',
+   f:['Σxⁿ = 1/(1−x)，|x|<1','Σnxⁿ⁻¹ = 1/(1−x)²','Σxⁿ/n = −ln(1−x)','eˣ = Σxⁿ/n!，ln(1+x)=Σ(−1)ⁿ⁻¹xⁿ/n'],
+   s:['提出公因子，凑成标准幂级数','系数含 n 先积分，含 1/n 先求导','用几何级数求和','还原（求导或积分）并写收敛域'],
+   ex:{q:'求 Σ(n≥1) n xⁿ⁻¹ 的和函数', a:['已知 Σxⁿ = 1/(1−x)，|x|<1。','两边对 x 求导，左边变成 Σn xⁿ⁻¹。','右边求导：1/(1−x)²。','所以 Σn xⁿ⁻¹ = 1/(1−x)²，|x|<1。']},
+   pit:'求和后必须写收敛域；积分还原时常数由 x=0 处的值确定；展开式要注明成立区间。',
+   var:'变式：Σxⁿ/n 先求导得 Σxⁿ⁻¹=1/(1−x)，再积分得 −ln(1−x)。'},
+
+  {id:'x1', subj:'xd', part:'线性代数', t:'行列式与矩阵核心公式', min:8,
+   hook:'行列式是一个数，衡量矩阵「把空间放大或缩小多少倍」；倍数为 0 就说明空间被压扁了。',
+   p:'计算靠性质化三角形，或按零多的行、列展开降阶。含参数先提公因子。特征值、行列式、迹之间可以互相转化，是选填题捷径。',
+   f:['|kA|=kⁿ|A|，|AB|=|A||B|','|A⁻¹|=1/|A|，|A*|=|A|^{n−1}','三角行列式 = 主对角线乘积','特征值之积=|A|，之和=tr(A)'],
+   s:['观察行和是否相等、是否爪型、范德蒙德','用初等变换造零','按零多的行列展开','含参数提公因子后讨论'],
+   ex:{q:'3 阶矩阵 A 的特征值为 1,2,3，求 |A*+2A|', a:['先求 |A|=1×2×3=6。','A* 的特征值是 |A|/λ，即 6、3、2。','2A 的特征值是 2λ，即 2、4、6。','同一特征向量下相加：8、7、8。','行列式等于特征值之积 8×7×8=448。']},
+   pit:'|kA| 是 k 的 n 次方，不是 k 倍；A* 的特征值是 |A|/λ，不是 1/λ。',
+   var:'变式：已知 |A|=2，求 |(2A)⁻¹−5A*| 这类题，先把所有项化成 A 的多项式，再用特征值。'},
+
+  {id:'x2', subj:'xd', part:'线性代数', t:'秩与初等变换', min:8,
+   hook:'秩就是矩阵里「真正独立的方向」有几个。行阶梯有几个非零行，秩就是几。',
+   p:'秩是线代所有判定的中枢：方程组、相关性、可逆性都看秩。初等行变换不改变秩，所以化行阶梯数非零行即可。含参数时，让某行全零的参数值就是分界点。',
+   f:['初等行变换不改变秩','r(A)=r(Aᵀ)=r(AᵀA)','r(AB)≤min{r(A),r(B)}','A 可逆 ⇔ r(A)=n'],
+   s:['化行阶梯形','数非零行个数','含参数时讨论使某行全零的取值','用秩不等式夹逼'],
+   ex:{q:'设 A 为 3×4 矩阵，r(A)=2，求 r(AᵀA)', a:['对实矩阵，恒有 r(AᵀA)=r(A)。','因为 Ax=0 与 AᵀAx=0 同解。','所以 r(AᵀA)=r(A)=2。','答案 2。']},
+   pit:'解方程组只能用行变换，列变换会改变解；含参数要分段讨论秩。',
+   var:'变式：已知 r(A)=2，求参数 a 的值，化阶梯后令第三行全零。'},
+
+  {id:'x3', subj:'xd', part:'线性代数', t:'线性方程组解的结构', min:12,
+   hook:'解方程组就是找所有满足条件的未知数组合；无解、唯一解、无穷多解，全看秩。',
+   p:'写增广矩阵化行最简：r(A)≠r(A|b) 无解；相等且等于 n 唯一解；小于 n 有无穷多解，自由变量 n−r 个。通解 = 一个特解 + 齐次基础解系的任意组合。',
+   f:['有解 ⇔ r(A)=r(A|b)','唯一解 ⇔ r(A)=r(A|b)=n','无穷多解 ⇔ r(A)=r(A|b)<n','通解 = 特解 + 齐次通解'],
+   s:['写增广矩阵','用行变换化行最简形','比较秩判断解的情况','选自由变量写基础解系','特解加基础解系写通解'],
+   ex:{q:'解方程组 x₁+x₂+x₃=1，x₁+2x₂+3x₃=2', a:['增广矩阵行变换：第二行减第一行，得 x₂+2x₃=1。','r(A)=r(A|b)=2<3，有无穷多解，自由变量 1 个。','令 x₃=t，则 x₂=1−2t。','代回 x₁=1−x₂−x₃=t。','通解：(0,1,0)+t(1,−2,1)。']},
+   pit:'自由变量必须对应非主元列；写通解时特解和基础解系要分开；无解时不要硬写通解。',
+   var:'变式：含参数方程组，先算 |A| 找临界值，再逐个代入比较秩。'},
+
+  {id:'x4', subj:'xd', part:'线性代数', t:'特征值与相似对角化', min:12,
+   hook:'特征向量是「被矩阵作用后方向不变、只改变长度」的向量，改变的比例就是特征值。',
+   p:'解 |λE−A|=0 得特征值，再解 (λE−A)x=0 得特征向量。可对角化等价于有 n 个线性无关的特征向量，也就是每个特征值的几何重数等于代数重数。实对称矩阵一定能正交对角化。',
+   f:['|λE−A|=0 求特征值','(λE−A)x=0 求特征向量','可对角化 ⇔ Σ几何重数=n','实对称矩阵必可正交对角化'],
+   s:['求特征多项式并因式分解','求特征值及重数','对每个特征值求特征向量','重根做施密特正交化','单位化后写 QᵀAQ=Λ'],
+   ex:{q:'A=[[3,1],[1,3]]，求正交矩阵 Q 使 QᵀAQ 为对角阵', a:['|λE−A|=(λ−3)²−1=(λ−2)(λ−4)，特征值 2、4。','λ=2 时解 (2E−A)x=0，得特征向量 (1,−1)。','λ=4 时得特征向量 (1,1)。','两个向量已正交，单位化：q₁=(1,−1)/√2，q₂=(1,1)/√2。','Q=[q₁ q₂]，QᵀAQ=diag(2,4)。']},
+   pit:'重根的特征向量不一定正交，要做施密特正交化；单位化别漏 1/√2。',
+   var:'变式：判断 A 能否对角化，看每个重根的几何重数是否等于代数重数。'},
+
+  {id:'x5', subj:'xd', part:'线性代数', t:'二次型与正定性', min:10,
+   hook:'二次型就是一个多元二次多项式，用矩阵写出来是 xᵀAx，矩阵的对角线管平方项，非对角线管交叉项。',
+   p:'先把交叉项系数除以 2 填进对称矩阵。正定有两种判定：所有特征值大于 0，或所有顺序主子式大于 0。正交变换保持特征值，配方法保持惯性指数。',
+   f:['f=xᵀAx，A 必须对称','正定 ⇔ 所有顺序主子式>0','正定 ⇔ 所有特征值>0','合同 ⇔ 正负惯性指数相同'],
+   s:['交叉项系数除以 2，写出对称矩阵 A','求顺序主子式或特征值','判断正定或化标准形','写出规范形与惯性指数'],
+   ex:{q:'判断 f=x₁²+x₂²+5x₃²+2x₂x₃ 是否正定', a:['交叉项 2x₂x₃ 的系数是 2，除以 2 得 1。','矩阵 A=[[1,0,0],[0,1,1],[0,1,5]]。','一阶顺序主子式 1>0。','二阶顺序主子式 1>0。','三阶行列式 1×(5−1)=4>0，故正定。']},
+   pit:'交叉项系数要除以 2；正交变换保持特征值，配方法不保持特征值但保持惯性指数。',
+   var:'变式：含参数二次型正定，令所有顺序主子式大于 0，解参数范围。'},
+
+  {id:'p1', subj:'gl', part:'概率统计', t:'全概率与贝叶斯', min:8,
+   hook:'全概率是「按原因分类再汇总」，贝叶斯是「已知结果，反推是哪个原因造成的」。',
+   p:'先设事件并找完备的事件组（所有可能原因），用全概率算结果发生的总概率；再用贝叶斯把分子除以这个总概率，得到原因的后验概率。',
+   f:['P(B)=ΣP(Aᵢ)P(B|Aᵢ)','P(Aᵢ|B)=P(Aᵢ)P(B|Aᵢ)/P(B)','独立：P(AB)=P(A)P(B)'],
+   s:['设事件，明确原因组与结果事件','由因求果：全概率公式','由果求因：贝叶斯公式','检查事件组是否互斥且完备'],
+   ex:{q:'甲、乙两厂产品分别占 60%、40%，次品率 1%、2%。任取一件是次品，求它来自甲厂的概率', a:['设 A₁=甲厂，A₂=乙厂，B=次品。','全概率：P(B)=0.6×0.01+0.4×0.02=0.006+0.008=0.014。','贝叶斯：P(A₁|B)=0.006/0.014。','化简得 3/7。']},
+   pit:'全概率的原因组必须互斥且完备；贝叶斯分母就是全概率，不要漏乘先验概率。',
+   var:'变式：多次抽取、有无放回，先判断独立性，再决定用乘法公式还是条件概率。'},
+
+  {id:'p2', subj:'gl', part:'概率统计', t:'一维随机变量与常见分布', min:10,
+   hook:'分布函数 F(x) 就是「取值不超过 x 的概率」，它像一个累计进度条，从 0 走到 1。',
+   p:'密度函数积分得分布函数，分布函数求导得密度。先用总积分为 1 定常数，再分段积分求 F，最后用 F(b)−F(a) 算概率。正态分布标准化后查表。',
+   f:['∫f(x)dx=1','F(x)=∫_{−∞}^{x}f(t)dt，F′=f','P(a<X≤b)=F(b)−F(a)','正态：P(X≤x)=Φ((x−μ)/σ)'],
+   s:['用总概率为 1 定常数','分段积分求分布函数','用 F 的差或密度积分求概率','正态标准化后查表'],
+   ex:{q:'f(x)=cx²（0<x<1），其他为 0，求 c 与 P(X>1/2)', a:['总积分为 1：∫₀¹cx²dx=c/3=1，故 c=3。','F(x)=∫₀ˣ3t²dt=x³（0<x<1）。','P(X>1/2)=1−F(1/2)。','F(1/2)=1/8，故概率为 7/8。']},
+   pit:'分段密度要分段积分；F 必须右连续；概率端点对连续型无影响，但离散型要注意。',
+   var:'变式：已知 F 求 f，直接分段求导；已知 f 含未知常数，先用积分为 1 定常数。'},
+
+  {id:'p3', subj:'gl', part:'概率统计', t:'二维随机变量与独立性', min:12,
+   hook:'联合分布是「同时看两个变量」，边缘分布是「只关心其中一个」，把另一个的影响加总掉。',
+   p:'先画联合密度的区域，用总概率为 1 定常数；边缘密度就是对另一个变量积分；独立性看联合是否等于两个边缘的乘积。相关系数为 0 不一定独立，正态分布除外。',
+   f:['f_X(x)=∫f(x,y)dy','f_{Y|X}(y|x)=f(x,y)/f_X(x)','独立 ⇔ f(x,y)=f_X(x)f_Y(y)','P((X,Y)∈D)=∬_D f dxdy'],
+   s:['画区域并用总概率定常数','对另一个变量积分求边缘','判断联合是否等于边缘乘积','需要时求条件密度或区域概率'],
+   ex:{q:'f(x,y)=cxy（0<x<1，0<y<1），求 c 并判断独立性', a:['总概率：∬cxy dxdy=c·(1/2)·(1/2)=c/4=1，故 c=4。','求 X 的边缘：f_X(x)=∫₀¹4xy dy=2x。','求 Y 的边缘：f_Y(y)=2y。','f_X·f_Y=4xy=f(x,y)，故独立。']},
+   pit:'相关系数为 0 只说明不线性相关，不一定独立；边缘积分的限由联合区域决定。',
+   var:'变式：区域是三角形时，边缘密度的积分限含变量，画图是关键。'},
+
+  {id:'p4', subj:'gl', part:'概率统计', t:'期望、方差、协方差', min:10,
+   hook:'期望是「平均值」，方差是「波动大小」；协方差衡量两个变量是否同涨同跌。',
+   p:'先求分布或边缘，再用线性性质拆开；只有独立时才能把乘积的期望拆成期望的乘积。方差公式 D(X)=E(X²)−(EX)² 最常用。',
+   f:['E(aX+bY)=aEX+bEY','D(aX+b)=a²DX','D(X)=E(X²)−(EX)²','D(X±Y)=DX+DY±2Cov','Cov=E(XY)−EX·EY'],
+   s:['求分布或边缘','用线性性质拆分','独立时拆乘积期望','代入方差或协方差公式'],
+   ex:{q:'X~N(0,1)，Y=X²，求 E(Y) 与 D(Y)', a:['E(Y)=E(X²)=D(X)+(E(X))²=1+0=1。','E(Y²)=E(X⁴)，标准正态四阶矩为 3。','D(Y)=E(Y²)−(EY)²=3−1=2。','答案：EY=1，DY=2。']},
+   pit:'E(XY)=EX·EY 只在独立时成立；D(X+Y) 别漏 2Cov 项；方差没有线性性。',
+   var:'变式：给联合分布求 Cov 与 ρ，先算 EX、EY、E(XY)，再套公式。'},
+
+  {id:'p5', subj:'gl', part:'概率统计', t:'抽样分布与参数估计', min:12,
+   hook:'抽样分布研究「用样本猜总体」时，猜得准不准；参数估计就是给出一个猜法。',
+   p:'三大分布由正态构造：χ² 是平方和，t 是正态除以 √(χ²/自由度)，F 是两个 χ² 之比。矩估计令样本矩等于总体矩；最大似然写 L、取对数、求导令零。',
+   f:['(n−1)S²/σ² ~ χ²(n−1)','√n(X̄−μ)/S ~ t(n−1)','矩估计：E(X)=X̄','MLE：lnL 求导等于 0'],
+   s:['识别统计量结构，对照分布','确定自由度','矩估计列方程','最大似然取对数求导'],
+   ex:{q:'X~E(λ)，样本 x₁,…,xₙ，求 λ 的最大似然估计', a:['似然函数 L=Πλe^{−λxᵢ}=λⁿe^{−λΣxᵢ}。','取对数：lnL=n lnλ−λΣxᵢ。','对 λ 求导：n/λ−Σxᵢ。','令导数为 0：λ=n/Σxᵢ。','即 λ̂=1/x̄。']},
+   pit:'t 分布分母是 S 不是 σ，自由度是 n−1；均匀分布的 MLE 要看端点，不能直接求导。',
+   var:'变式：正态总体方差未知时，μ 的置信区间用 t 分布；已知方差用 z 分布。'}
+];
+
+/* ---------- 知识关联与真题考法 ---------- */
+const REL = {
+  h1:{rel:[['h4','next','求导定义就是极限'],['h2','cmp','数列是离散版'],['h18','next','判敛也靠极限']],
+      real:{form:'选择 / 填空',score:'约 5 分',freq:'每年必考',how:'常与等价无穷小、1^∞、变限积分结合，先定型再化简，不会单独考复杂洛必达。',q:'求 lim(x→0) (eˣ − 1 − x)/x²。',key:'分子泰勒展开 eˣ=1+x+x²/2+o(x²)，减去 1+x 得 x²/2，除以 x² 得 1/2。'}},
+  h2:{rel:[['h1','cmp','连续与离散的区别'],['h8','next','定积分定义'],['h18','next','级数也是无限求和']],
+      real:{form:'选择 / 填空',score:'约 5 分',freq:'近年常考',how:'n 项和极限，认出 1/n 与 k/n 就能化成定积分。',q:'求 lim(n→∞) (1/n)[√(1+1/n)+√(1+2/n)+…+√(1+n/n)]。',key:'对应 ∫₀¹√(1+x)dx，原函数 (2/3)(1+x)^{3/2}，代入得 (2/3)(2√2−1)。'}},
+  h3:{rel:[['h1','pre','极限是导数的基础'],['h4','next','先会定义再学公式'],['h5','next','中值定理建立在可导上'],['h8','cmp','变限积分求导也是导数']],
+      real:{form:'选择',score:'约 5 分',freq:'高频',how:'常考绝对值、分段函数在分界点的可导性，必须用定义算左右导数。',q:'f(x)=x|x| 在 x=0 处是否可导？',key:'左导数与右导数都为 0，故可导，且 f′(0)=0。'}},
+  h4:{rel:[['h3','pre','先懂导数定义'],['h5','next','求导是中值定理的工具'],['h19','next','展开幂级数要逐项求导'],['h12','cmp','多元链式法则的对照']],
+      real:{form:'填空 / 解答',score:'5—10 分',freq:'高频',how:'参数方程求导是填空常客，隐函数求导常出现在解答题第一步。',q:'x=t−sin t，y=1−cos t，求 t=π/2 处的 dy/dx。',key:'dy/dx=(sin t)/(1−cos t)，代入 t=π/2 得 1。'}},
+  h5:{rel:[['h3','pre','必须先会导数定义'],['h6','next','用导数研究单调极值'],['h8','next','变限积分常用来构造辅助函数'],['h19','next','泰勒展开可替代部分证明']],
+      real:{form:'解答',score:'10—12 分',freq:'高频',how:'证明题第一问通常用罗尔或拉格朗日，关键是构造辅助函数。',q:'f 在 [0,1] 可导，f(0)=0，f(1)=1，证明存在 ξ 使 f′(ξ)=2ξ。',key:'令 g=f−x²，g(0)=g(1)=0，由罗尔得 g′(ξ)=0，即 f′(ξ)=2ξ。'}},
+  h6:{rel:[['h4','pre','先会求导'],['h5','cmp','中值定理管存在，单调性管形状'],['h9','next','最值用于几何应用'],['h13','cmp','多元极值的对照']],
+      real:{form:'选择 / 解答',score:'5—10 分',freq:'高频',how:'选择题问极值点或拐点，解答题常用单调性证明不等式。',q:'求 f(x)=x³−3x 的单调区间与极值。',key:'f′=3(x²−1)，增区间 (−∞,−1) 与 (1,+∞)，极大 f(−1)=2，极小 f(1)=−2。'}},
+  h7:{rel:[['h8','next','不定积分是定积分的基础'],['h9','next','应用要算积分'],['h10','next','解微分方程要积分'],['h19','next','幂级数求和用逐项积分']],
+      real:{form:'填空 / 解答',score:'5—10 分',freq:'每年必考',how:'不定积分单独考填空题，也作为二重积分、微分方程的计算基础。',q:'求 ∫x ln x dx。',key:'分部积分：u=ln x，dv=x dx，得 (x²/2)ln x − x²/4 + C。'}},
+  h8:{rel:[['h7','pre','先会不定积分'],['h9','next','定积分应用'],['h3','cmp','变限积分求导'],['h14','next','二重积分也有对称性']],
+      real:{form:'选择 / 填空',score:'约 5 分',freq:'高频',how:'奇偶性秒杀是选填常客；变限积分求导常与洛必达结合考极限。',q:'求 d/dx ∫₀^{x²} sin t dt。',key:'上限代入被积函数再乘上限导数：sin(x²)·2x。'}},
+  h9:{rel:[['h7','pre','需要不定积分'],['h8','pre','需要定积分计算'],['h14','cmp','二重积分也可求体积'],['h10','next','微分方程应用建模']],
+      real:{form:'解答',score:'约 10 分',freq:'常考',how:'旋转体体积是解答题常见第一问，画图定限是得分关键。',q:'y=ln x、x=e、y=0 围成的图形绕 x 轴旋转，求体积。',key:'V=π∫₁ᵉ(ln x)²dx=π(e−2)。'}},
+  h10:{rel:[['h7','pre','求解需要积分'],['h8','pre','定积分基础'],['h5','cmp','存在性证明与求解的区别'],['h19','cmp','幂级数解法']],
+      real:{form:'解答',score:'约 10 分',freq:'高频',how:'二阶常系数非齐次是数一解答题常客，重点检查共振与特解形式。',q:'求 y′+y=e^{−x} 满足 y(0)=0 的解。',key:'积分因子 eˣ，得 (yeˣ)′=1，y=(x+C)e^{−x}；由 y(0)=0 得 C=0，故 y=xe^{−x}。'}},
+  h11:{rel:[['h12','next','偏导与全微分'],['h17','next','曲面法向量'],['h16','next','空间曲线积分']],
+      real:{form:'填空',score:'约 5 分',freq:'低频',how:'求平面方程、线面夹角，套点法式即可。',q:'求过点 (1,2,3) 且平行于平面 2x−y+z=0 的平面方程。',key:'法向量 (2,−1,1)，点法式得 2(x−1)−(y−2)+(z−3)=0，即 2x−y+z−3=0。'}},
+  h12:{rel:[['h11','pre','空间几何基础'],['h13','next','梯度与极值'],['h14','next','重积分换元'],['h3','cmp','一元导数与偏导的区别']],
+      real:{form:'选择 / 填空',score:'约 5 分',freq:'高频',how:'偏导、全微分、隐函数求导三选一，常与可微判定结合。',q:'z=x²y+y³，求 z_xy。',key:'先对 x 求偏导 z_x=2xy，再对 y 求导得 2x。'}},
+  h13:{rel:[['h12','pre','先会偏导'],['h6','cmp','一元极值与多元极值'],['h14','next','极值用于最值应用题']],
+      real:{form:'选择 / 解答',score:'5—10 分',freq:'常考',how:'求无条件极值用 AC−B²；条件极值用拉格朗日乘数法。',q:'求 f(x,y)=x²+y²−2x−4y 的极小值。',key:'驻点 (1,2)，A=2，B=0，C=2，AC−B²=4>0 且 A>0，极小值 f(1,2)=−5。'}},
+  h14:{rel:[['h8','pre','一元积分与对称性'],['h15','next','三重积分'],['h16','next','格林公式化为二重积分'],['h17','next','高斯公式化为三重积分']],
+      real:{form:'解答',score:'约 10 分',freq:'每年必考',how:'二重积分是数一核心，圆域极坐标、交换次序、对称性三选一。',q:'计算 ∬_D (x²+y²)dxdy，D 为单位圆。',key:'极坐标 ∫₀^{2π}dθ∫₀¹r³dr=2π·(1/4)=π/2。'}},
+  h15:{rel:[['h14','pre','先会二重积分'],['h17','next','高斯公式化为三重积分'],['h12','pre','偏导与坐标变换']],
+      real:{form:'填空 / 解答',score:'5—10 分',freq:'常考',how:'球坐标、柱坐标定限是主要失分点，先画区域再写限。',q:'计算 ∭_Ω z²dV，Ω 为单位球。',key:'球坐标：∫₀^{2π}dθ∫₀^πcos²φ sinφ dφ∫₀¹r⁴dr=2π·(2/3)·(1/5)=4π/15。'}},
+  h16:{rel:[['h14','pre','格林公式转二重积分'],['h17','cmp','格林与高斯是降维与升维'],['h12','pre','偏导计算']],
+      real:{form:'解答',score:'约 10 分',freq:'高频',how:'闭曲线直接用格林；非闭曲线补线，注意正向与奇点。',q:'计算 ∮_L (x²−y)dx+(x+y²)dy，L 为单位圆正向。',key:'Qₓ−P_y=1−(−1)=2，格林公式得 2·π=2π。'}},
+  h17:{rel:[['h15','pre','高斯公式转三重积分'],['h16','cmp','格林公式的二维版本'],['h14','pre','二重积分基础']],
+      real:{form:'解答',score:'约 10 分',freq:'高频',how:'闭曲面用高斯，注意外侧；非闭曲面补面后减补面。',q:'计算 ∯_Σ xdydz+ydzdx+zdxdy，Σ 为单位球面外侧。',key:'散度 3，体积 4π/3，结果 4π。'}},
+  h18:{rel:[['h19','next','收敛域与求和'],['h1','cmp','极限是判敛的基础'],['h2','cmp','数列极限与级数']],
+      real:{form:'选择',score:'约 5 分',freq:'高频',how:'正项级数判敛常考比值法与 p 级数比较；幂级数端点必判。',q:'判断 Σ n/2ⁿ 的敛散性。',key:'比值 uₙ₊₁/uₙ=(n+1)/(2n)→1/2<1，收敛。'}},
+  h19:{rel:[['h18','pre','先会判敛'],['h7','pre','求和要靠积分还原'],['h8','pre','定积分基础'],['h10','cmp','微分方程的幂级数解法']],
+      real:{form:'解答',score:'10—12 分',freq:'高频',how:'求和函数是数一解答题常客，先求导或先积分凑几何级数。',q:'求 Σ(n≥1) xⁿ/(n+1) 的和函数（|x|<1）。',key:'xS=Σxⁿ⁺¹/(n+1)=−ln(1−x)−x，故 S=[−ln(1−x)−x]/x（x≠0），S(0)=0。'}},
+
+  x1:{rel:[['x2','next','矩阵运算'],['x3','next','秩与行列式'],['x4','next','特征值之积等于行列式']],
+      real:{form:'选择 / 填空',score:'约 5 分',freq:'常考',how:'用 |kA|、|A*|、特征值之积互相转化，是选填捷径。',q:'已知 3 阶 |A|=3，求 |2A*|。',key:'|A*|=|A|²=9，|2A*|=2³·9=72。'}},
+  x2:{rel:[['x1','pre','行列式基础'],['x3','next','秩'],['x4','next','特征值'],['x5','next','二次型']],
+      real:{form:'选择 / 填空',score:'约 5 分',freq:'高频',how:'求秩、判断可逆、求逆矩阵，核心是化行阶梯。',q:'设 A 为 3 阶矩阵，r(A)=2，求 r(A*)。',key:'r(A)=n−1 时 r(A*)=1。'}},
+  x3:{rel:[['x2','pre','秩是判定的核心'],['x4','next','特征向量就是齐次方程的解'],['x5','cmp','二次型与方程组']],
+      real:{form:'解答',score:'10—12 分',freq:'高频',how:'含参数方程组讨论是数一线代大题，按 |A|=0 分情况比较秩。',q:'求 A=[[1,1,1],[1,2,3]] 对应齐次方程 Ax=0 的基础解系。',key:'秩为 2，自由变量 1 个，解为 t(1,−2,1)。'}},
+  x4:{rel:[['x1','pre','行列式求特征多项式'],['x3','pre','特征向量是齐次方程的解'],['x5','next','二次型正交变换']],
+      real:{form:'解答',score:'10—12 分',freq:'高频',how:'实对称矩阵正交对角化是稳定考点，重根要施密特正交化。',q:'A=[[2,1],[1,2]]，求正交矩阵 Q 使其对角化。',key:'特征值 1、3，单位特征向量 (1,−1)/√2 与 (1,1)/√2，QᵀAQ=diag(1,3)。'}},
+  x5:{rel:[['x4','pre','特征值决定正定性'],['x1','pre','顺序主子式'],['x3','cmp','方程组与二次型']],
+      real:{form:'解答',score:'约 10 分',freq:'常考',how:'正定判别用顺序主子式最快，含参数时解不等式。',q:'判断 f=x₁²+2x₂²+2x₁x₂ 是否正定。',key:'矩阵 [[1,1],[1,2]]，顺序主子式 1、1 均大于 0，故正定。'}},
+
+  p1:{rel:[['p2','next','一维分布'],['p3','next','二维分布'],['p4','next','数字特征']],
+      real:{form:'选择 / 解答',score:'5—10 分',freq:'常考',how:'全概率与贝叶斯常包装成取球、次品、患病检测问题。',q:'甲盒 2 白 1 黑，乙盒 1 白 2 黑，等可能选盒，求取到白球的概率。',key:'全概率：1/2·2/3 + 1/2·1/3 = 1/2。'}},
+  p2:{rel:[['p1','pre','事件与条件概率'],['p3','next','二维分布'],['p4','next','期望方差']],
+      real:{form:'选择 / 填空',score:'约 5 分',freq:'高频',how:'定常数、求分布函数、正态标准化是三种固定考法。',q:'X~N(1,4)，求 P(X≤3)。',key:'标准化 (3−1)/2=1，概率为 Φ(1)=0.8413。'}},
+  p3:{rel:[['p2','pre','一维分布'],['p4','next','协方差与相关系数'],['p5','next','抽样分布']],
+      real:{form:'解答',score:'10—12 分',freq:'高频',how:'求边缘密度、判断独立、求区域概率，画联合区域是关键。',q:'f(x,y)=2（0<x<1，0<y<x），求 f_X(x)。',key:'对 y 积分，上限是 x：f_X(x)=∫₀ˣ2dy=2x（0<x<1）。'}},
+  p4:{rel:[['p2','pre','一维分布'],['p3','pre','二维分布'],['p5','next','估计量的无偏性']],
+      real:{form:'选择 / 填空',score:'5—10 分',freq:'高频',how:'期望方差多用性质化简，注意独立才能拆乘积。',q:'X~U(0,2)，求 E(X²) 与 D(X)。',key:'E(X²)=∫₀²x²/2 dx=4/3，D=4/3−1=1/3。'}},
+  p5:{rel:[['p2','pre','一维分布'],['p3','pre','二维分布'],['p4','pre','数字特征']],
+      real:{form:'解答',score:'10—12 分',freq:'高频',how:'矩估计与最大似然二选一，最大似然要写 L、取对数、求导。',q:'X~U(0,θ)，求 θ 的矩估计。',key:'E(X)=θ/2=X̄，故 θ̂=2X̄。'}}
+};
+
+/* ---------- 时间表 ---------- */
+const BLOCKS = [
+  {time:'07:00', end:'07:30', dur:30, title:'预热：公式与急救包', cards:['h1','h7','p5'], goal:'先看急救包 1、2 节，背等价无穷小和基本积分表，进入状态。'},
+  {time:'07:30', end:'09:30', dur:120, title:'高数① 极限与导数', cards:['h1','h2','h3','h4'], goal:'极限选填全对；导数定义与四件套能独立算；中值定理先会构造 g=f−kx。'},
+  {time:'09:45', end:'11:45', dur:120, title:'高数② 一元积分（重点）', cards:['h7','h8','h9'], goal:'先看急救包 3、4；不定积分、定积分对称、变限积分各做 2 题。'},
+  {time:'13:00', end:'14:30', dur:90, title:'高数③ 中值定理、应用与方程', cards:['h5','h6','h10'], goal:'中值定理会写第一问；二阶方程注意共振；单调极值会列表。'},
+  {time:'14:45', end:'16:15', dur:90, title:'高数④ 多元与重积分', cards:['h11','h12','h13','h14','h15'], goal:'二重积分极坐标必须熟练；三重积分只练球坐标基础题。'},
+  {time:'16:30', end:'17:45', dur:75, title:'高数⑤ 曲线曲面与级数', cards:['h16','h17','h18','h19'], goal:'格林、高斯会判方向；幂级数收敛域与求和各练 2 题。'},
+  {time:'19:00', end:'20:20', dur:80, title:'线性代数一站式', cards:['x1','x2','x3','x4','x5'], goal:'方程组通解、特征值、正定判别三件事必须拿下。'},
+  {time:'20:35', end:'21:50', dur:75, title:'概率统计一站式', cards:['p1','p2','p3','p4','p5'], goal:'二维独立性、期望方差、最大似然是保底分。'},
+  {time:'22:00', end:'23:00', dur:60, title:'套卷选填 + 默写复盘', cards:[], goal:'限时做 16 道选填，做完只改错题；闪卡过 3 轮。'}
+];
+
+const KEY = 'ky_math1_oneday_v2';
+let saved = {};
+try{ saved = JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ saved = {}; }
+
+const nowMin = new Date().getHours()*60 + new Date().getMinutes();
+function toMin(s){ const a=s.split(':'); return Number(a[0])*60+Number(a[1]); }
+const timeline = document.getElementById('timeline');
+timeline.innerHTML = BLOCKS.map((b,i)=>{
+  const active = nowMin >= toMin(b.time) && nowMin < toMin(b.end);
+  const done = !!saved['b'+i];
+  const links = b.cards.map(id=>{
+    const c = CARDS.find(x=>x.id===id);
+    return '<a href="#k-'+id+'" data-jump="'+id+'">'+c.t+'</a>';
+  }).join('');
+  return '<div class="tblock '+(active?'active':'')+' '+(done?'done':'')+'" data-block="'+i+'">'+
+    '<div class="time">'+b.time+'<br>— '+b.end+'</div>'+
+    '<div class="dot"><i></i></div>'+
+    '<div class="card"><div class="head"><h4>'+b.title+'</h4><span class="dur">'+b.dur+' 分钟</span>'+
+    '<label><input type="checkbox" data-b="'+i+'" '+(done?'checked':'')+'>完成</label></div>'+
+    (links?'<div class="tasks">'+links+'</div>':'<div class="tasks"><span style="font-size:12px;color:var(--muted)">限时套卷，不看书</span></div>')+
+    '<p class="goal">验收：'+b.goal+'</p></div></div>';
+}).join('');
+
+/* ---------- 渲染考点 ---------- */
+const knowledge = document.getElementById('knowledge');
+function renderExtra(e){
+  if(!e) return '';
+  let s = '<div class="xblock"><h5>小学生版 · 一步一步来</h5><ol>'+e.slow.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
+  s += '<div class="xblock"><h5>技巧锦囊</h5><ul>'+e.tips.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+  if(e.eg){
+    s += '<details class="xeg"><summary>再来一题 · 慢动作拆解</summary><div class="ex">'+
+         '<p class="q">'+e.eg.q+'</p><ol>'+e.eg.a.map(x=>'<li>'+x+'</li>').join('')+'</ol></div></details>';
+  }
+  return s;
+}
+let html = '';
+['gs','xd','gl'].forEach(sk=>{
+  const s = SUBJ[sk];
+  const list = CARDS.filter(c=>c.subj===sk);
+  let parts = [];
+  list.forEach(c=>{ if(parts.indexOf(c.part)===-1) parts.push(c.part); });
+  html += '<section class="subject" data-sub="'+sk+'">';
+  html += '<div class="subjectbar"><span class="dot" style="background:'+s.color+'"></span><h3 id="sec-'+sk+'">'+s.name+'</h3>'+
+          '<span class="pill">'+s.note+'</span><span class="pill">'+list.length+' 张卡</span></div>';
+  parts.forEach(part=>{
+    if(parts.length>1) html += '<div style="font-size:12px;color:var(--muted);margin:16px 0 2px;letter-spacing:1px">'+part+'</div>';
+    list.filter(c=>c.part===part).forEach(c=>{
+      html += '<article class="kcard" id="k-'+c.id+'" style="--c:'+s.color+'">';
+      html += '<div class="kh"><span class="id">'+c.id.toUpperCase()+'</span><h4>'+c.t+'</h4><span class="min">建议 '+c.min+' 分钟</span></div>';
+      html += '<div class="hook"><b>打个比方</b>'+c.hook+'</div>';
+      html += '<div class="cols">';
+      html += '<div class="cell"><h5>核心原理</h5><p>'+c.p+'</p></div>';
+      html += '<div class="cell"><h5>必背结论</h5><ul>'+c.f.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+      html += '<div class="cell"><h5>解题步骤</h5><ol>'+c.s.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
+      html += '</div>';
+      html += '<details><summary>手把手例题（点开看每一步）</summary><div class="ex"><p class="q">'+c.ex.q+'</p><ol>'+c.ex.a.map(x=>'<li>'+x+'</li>').join('')+'</ol></div></details>';
+      html += '<div class="tail"><div><b>易错点：</b>'+c.pit+'</div><div><b>常见变式：</b>'+c.var+'</div></div>';
+      const EXS = (window.MATH_EXTRA||{});
+      html += renderExtra((EXS.h||{})[c.id] || (EXS.hx||{})[c.id] || (EXS.hp||{})[c.id]);
+      const r = REL[c.id];
+      if(r){
+        const typeName = {pre:'前置', next:'延伸', cmp:'易混'};
+        html += '<div class="rel"><b>知识关联</b>';
+        r.rel.forEach(x=>{
+          const target = CARDS.find(y=>y.id===x[0]);
+          html += '<a class="relchip '+x[1]+'" href="#k-'+x[0]+'" data-jump="'+x[0]+'"><i>'+typeName[x[1]]+'</i>'+target.t+'<em>'+x[2]+'</em></a>';
+        });
+        html += '</div>';
+        html += '<div class="real"><div class="rh"><b>真题怎么考</b><span>'+r.real.form+' · '+r.real.score+' · '+r.real.freq+'</span></div>'+
+                '<p class="how">'+r.real.how+'</p>'+
+                '<details><summary>真题原型（改编）</summary><div class="ex"><p class="q">'+r.real.q+'</p>'+
+                '<p class="ans"><b>关键步骤：</b>'+r.real.key+'</p></div></details></div>';
+      }
+      html += '</article>';
+    });
+  });
+  html += '</section>';
+});
+knowledge.innerHTML = html;
+
+/* ---------- 进度 ---------- */
+const blockBoxes = Array.from(document.querySelectorAll('input[data-b]'));
+function updateProgress(){
+  const n = blockBoxes.filter(b=>b.checked).length;
+  document.getElementById('ptext').textContent = n + ' / ' + blockBoxes.length + ' 时段';
+  document.getElementById('pbar').style.width = (n/blockBoxes.length*100) + '%';
+  blockBoxes.forEach(b=>{
+    const row = b.closest('.tblock');
+    if(b.checked) row.classList.add('done'); else row.classList.remove('done');
+  });
+}
+blockBoxes.forEach(b=>{
+  b.addEventListener('change', ()=>{
+    if(b.checked) saved['b'+b.dataset.b] = 1; else delete saved['b'+b.dataset.b];
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    updateProgress();
+  });
+});
+updateProgress();
+
+document.querySelectorAll('[data-jump]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    const el = document.getElementById('k-'+a.dataset.jump);
+    if(!el) return;
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+  });
+});
+
+/* ---------- 闪卡 ---------- */
+const FLASH = [
+  ['sin x − x ~ ?','−x³/6'],
+  ['1 − cos x ~ ?','x²/2'],
+  ['1^∞ 型怎么算？','e^{lim v(u−1)}'],
+  ['∫2x e^(x²)dx = ?','e^(x²)+C'],
+  ['∫x eˣdx = ?','(x−1)eˣ+C'],
+  ['牛顿-莱布尼茨公式','∫ₐᵇf = F(b)−F(a)'],
+  ['奇函数在对称区间积分','0'],
+  ['格林公式','∮Pdx+Qdy=∬(Qₓ−P_y)'],
+  ['高斯公式','∯=∭(Pₓ+Q_y+R_z)'],
+  ['Σxⁿ = ?','1/(1−x)'],
+  ['Σnxⁿ⁻¹ = ?','1/(1−x)²'],
+  ['一阶线性通解','e^{−∫P}(∫Qe^{∫P}dx+C)'],
+  ['共振特解形式','x^k e^{λx}Q_m(x)'],
+  ['|A*| = ?','|A|^{n−1}'],
+  ['可对角化条件','几何重数=代数重数'],
+  ['正定判别','顺序主子式全>0'],
+  ['相关系数 ρ','Cov/(√DX√DY)'],
+  ['(n−1)S²/σ² ~ ?','χ²(n−1)'],
+  ['指数分布 MLE','λ̂=1/x̄'],
+  ['指数分布期望方差','E=1/λ，D=1/λ²']
+];
+document.getElementById('flashwrap').innerHTML = FLASH.map((f,i)=>
+  '<div class="flip" data-flip="'+i+'"><div class="inner">'+
+  '<div class="face front"><small>QUESTION '+(i+1)+'</small><b>'+f[0]+'</b></div>'+
+  '<div class="face back"><small>ANSWER</small><b>'+f[1]+'</b></div>'+
+  '</div></div>'
+).join('');
+document.querySelectorAll('.flip').forEach(el=>{
+  el.addEventListener('click', ()=>el.classList.toggle('on'));
+});
+
+/* ---------- 自测 ---------- */
+const QUIZ = [
+  {q:'lim(x→0) (1−cos x)/x² 等于', o:['0','1/2','1','2'], a:1, e:'1−cos x ~ x²/2，所以极限为 1/2。'},
+  {q:'f(x)=|x| 在 x=0 处', o:['可导','连续但不可导','不连续','无定义'], a:1, e:'左导数为 −1，右导数为 1，左右不相等，故连续但不可导。'},
+  {q:'∫₋₁¹ x³cos x dx 等于', o:['0','2/3','π/2','1'], a:0, e:'x³cos x 是奇函数，在对称区间上积分为 0。'},
+  {q:'∫2x e^(x²)dx 等于', o:['e^(x²)+C','2e^(x²)+C','x²e^(x²)+C','e^(2x)+C'], a:0, e:'2x dx = d(x²)，凑微分后 ∫eᵘdu = eᵘ+C。'},
+  {q:'∬_{x²+y²≤1} dxdy 等于', o:['π','2π','π/2','1'], a:0, e:'就是单位圆面积 π。'},
+  {q:'二重积分极坐标中 dxdy 等于', o:['dr dθ','r dr dθ','r² dr dθ','sinθ dr dθ'], a:1, e:'极坐标雅可比是 r，所以 dxdy=r dr dθ。'},
+  {q:'∮_L xdy−ydx（L 为单位圆正向）等于', o:['π','2π','0','−2π'], a:1, e:'Qₓ−P_y=2，格林公式得 2×面积=2π。'},
+  {q:'Σ n xⁿ⁻¹（|x|<1）等于', o:['1/(1−x)','1/(1−x)²','ln(1−x)','eˣ'], a:1, e:'由 Σxⁿ=1/(1−x) 两边求导得到。'},
+  {q:'3 阶矩阵 r(A)=2，Ax=0 的基础解系含几个向量', o:['0','1','2','3'], a:1, e:'自由变量个数 n−r=3−2=1。'},
+  {q:'3 阶矩阵特征值为 1,2,3，则 |A| 等于', o:['0','6','5','1'], a:1, e:'行列式等于特征值之积 1×2×3=6。'},
+  {q:'X~N(0,1)，Y=X²，则 E(Y) 等于', o:['0','1','2','1/2'], a:1, e:'E(X²)=D(X)+(E(X))²=1。'},
+  {q:'X~E(λ)，λ 的最大似然估计是', o:['x̄','1/x̄','2x̄','1/(2x̄)'], a:1, e:'lnL=n lnλ−λΣxᵢ，求导得 λ̂=1/x̄。'}
+];
+const quiz = document.getElementById('quiz');
+quiz.innerHTML = QUIZ.map((item,i)=>{
+  const opts = item.o.map((o,j)=>
+    '<label data-opt="'+j+'"><input type="radio" name="q'+i+'" value="'+j+'">'+String.fromCharCode(65+j)+'. '+o+'</label>'
+  ).join('');
+  return '<div class="qitem" data-i="'+i+'"><p class="qt">'+(i+1)+'. '+item.q+'</p>'+
+         '<div class="opts">'+opts+'</div><p class="exp">解析：'+item.e+'</p></div>';
+}).join('') +
+'<div class="quizbar"><button id="submitQuiz">交卷</button><span class="score" id="score"></span>'+
+'<span class="tip">满分 12 分，9 题及格；错题回到对应卡片重看。</span></div>';
+
+document.querySelectorAll('.qitem input').forEach(inp=>{
+  inp.addEventListener('change', ()=>{
+    const item = inp.closest('.qitem');
+    item.querySelectorAll('label').forEach(l=>l.classList.remove('pick'));
+    inp.closest('label').classList.add('pick');
+  });
+});
+document.getElementById('submitQuiz').addEventListener('click', ()=>{
+  let score = 0;
+  document.querySelectorAll('.qitem').forEach((el,i)=>{
+    const chosen = el.querySelector('input:checked');
+    el.classList.add('show');
+    el.classList.remove('right','wrong');
+    if(chosen && Number(chosen.value) === QUIZ[i].a){ score++; el.classList.add('right'); }
+    else {
+      el.classList.add('wrong');
+      const correct = el.querySelector('label[data-opt="'+QUIZ[i].a+'"]');
+      if(correct) correct.classList.add('pick');
+    }
+  });
+  const s = document.getElementById('score');
+  s.textContent = '得分：' + score + ' / 12';
+  s.style.color = score >= 9 ? 'var(--gl)' : '#ef4444';
+  s.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+/* ---------- 番茄钟 ---------- */
+let total = 25*60, left = total, running = false, tick = null;
+const clock = document.getElementById('clock');
+const startBtn = document.getElementById('startBtn');
+const modeBtn = document.getElementById('modeBtn');
+function paint(){
+  const m = String(Math.floor(left/60)).padStart(2,'0');
+  const s = String(left%60).padStart(2,'0');
+  clock.textContent = m + ':' + s;
+  document.title = (running ? m+':'+s+' · ' : '') + '数学一 · 一天冲 120 分';
+}
+function stop(){ running = false; clearInterval(tick); startBtn.textContent = '开始'; startBtn.classList.add('run'); }
+startBtn.addEventListener('click', ()=>{
+  if(running){ stop(); return; }
+  running = true; startBtn.textContent = '暂停'; startBtn.classList.remove('run');
+  tick = setInterval(()=>{
+    left--;
+    if(left <= 0){ stop(); left = total; clock.textContent = '时间到'; return; }
+    paint();
+  }, 1000);
+});
+document.getElementById('resetBtn').addEventListener('click', ()=>{ stop(); left = total; paint(); });
+modeBtn.addEventListener('click', ()=>{
+  stop();
+  if(total === 25*60){ total = 5*60; modeBtn.textContent = '专注 25 分'; }
+  else { total = 25*60; modeBtn.textContent = '休息 5 分'; }
+  left = total; paint();
+});
+paint();
+</script>
+</body>
+</html>

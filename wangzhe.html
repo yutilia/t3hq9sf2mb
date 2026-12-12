@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>峡谷数学特训营 · 用王者荣耀打通数学一</title>
+<style>
+  :root{
+    --bg:#0b0f1a; --panel:#141b2b; --panel2:#1a2337; --ink:#e8eefc; --muted:#8d9bb5;
+    --line:#26314a; --gold:#f5c451; --blue:#4da3ff; --purple:#a678ff; --green:#3ddc97; --red:#ff5d6c;
+    --lane1:#f5c451; --lane2:#a678ff; --lane3:#4da3ff; --lane4:#3ddc97;
+    --r:16px; --shadow:0 10px 30px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:
+      radial-gradient(900px 500px at 80% -10%,rgba(166,120,255,.14),transparent 60%),
+      radial-gradient(700px 400px at 10% 10%,rgba(77,163,255,.10),transparent 60%),
+      var(--bg);
+    color:var(--ink);font-size:15px;line-height:1.75;
+    font-family:system-ui,-apple-system,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+
+  .top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;
+    padding:10px 22px;background:rgba(11,15,26,.86);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;white-space:nowrap;}
+  .logo b{display:inline-flex;width:30px;height:30px;border-radius:9px;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#3a2a6b,#7c4dff);color:var(--gold);font-size:11px;border:1px solid rgba(245,196,81,.4);}
+  .progress{flex:1;display:flex;align-items:center;gap:10px;min-width:120px;}
+  .progress .bar{flex:1;height:8px;max-width:300px;border-radius:99px;background:#1b2437;overflow:hidden;border:1px solid var(--line);}
+  .progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple),var(--gold));transition:.4s;}
+  .progress span{font-size:12px;color:var(--muted);white-space:nowrap;}
+  .rank{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;
+    background:linear-gradient(135deg,rgba(245,196,81,.18),rgba(166,120,255,.18));
+    border:1px solid rgba(245,196,81,.4);color:var(--gold);white-space:nowrap;}
+  .top button.reset{border:1px solid var(--line);background:transparent;color:var(--muted);
+    border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;}
+  .top button.reset:hover{color:var(--ink);border-color:var(--gold);}
+  .wrap{max-width:1120px;margin:0 auto;padding:24px 22px 90px;}
+
+  .hero{position:relative;overflow:hidden;border-radius:26px;padding:38px 36px 32px;color:#fff;
+    background:linear-gradient(135deg,#151033 0%,#241a4d 45%,#10305a 100%);
+    border:1px solid rgba(166,120,255,.28);box-shadow:0 22px 50px rgba(0,0,0,.4);}
+  .hero::before{content:"";position:absolute;right:-90px;top:-100px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(245,196,81,.22),transparent 65%);}
+  .hero .kicker{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:800;}
+  .hero h1{margin:10px 0 10px;font-size:33px;line-height:1.3;letter-spacing:.5px;}
+  .hero h1 em{font-style:normal;color:var(--gold);}
+  .hero p{margin:0;max-width:700px;color:rgba(232,238,252,.8);font-size:14px;}
+  .hero .pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
+  .hero .pills span{padding:5px 12px;border-radius:999px;font-size:12px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);}
+  .hero .go{display:inline-block;margin-top:20px;padding:10px 20px;border-radius:10px;font-weight:700;font-size:14px;
+    background:linear-gradient(135deg,var(--gold),#ff9f43);color:#2a1c00;}
+
+  h2.sec{font-size:21px;margin:38px 0 4px;display:flex;align-items:center;gap:10px;}
+  h2.sec::before{content:"";width:5px;height:22px;border-radius:3px;
+    background:linear-gradient(var(--purple),var(--gold));}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 16px;}
+
+  .lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .lane{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--lc);
+    border-radius:14px;padding:15px 16px;box-shadow:var(--shadow);}
+  .lane h4{margin:0 0 4px;font-size:14.5px;}
+  .lane .num{font-size:11px;color:var(--lc);font-weight:700;letter-spacing:1px;}
+  .lane p{margin:6px 0 0;font-size:12px;color:var(--muted);}
+
+  .panic{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;}
+  .pcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;}
+  .pcard b{font-size:13px;}
+  .pcard p{margin:4px 0 0;font-size:12px;color:var(--muted);}
+
+  .lanebar{display:flex;align-items:center;gap:10px;margin:32px 0 10px;}
+  .lanebar h3{margin:0;font-size:18px;}
+  .lanebar .tag{font-size:11px;color:var(--lc);border:1px solid var(--lc);
+    border-radius:999px;padding:1px 9px;}
+  .lanebar .line{flex:1;height:1px;background:var(--line);}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-left:4px solid var(--lc);border-radius:16px;padding:16px 18px;margin:12px 0;
+    box-shadow:var(--shadow);scroll-margin-top:80px;}
+  .card.flash{animation:flash 1.2s ease;}
+  @keyframes flash{0%,100%{box-shadow:var(--shadow)}35%{box-shadow:0 0 0 4px rgba(245,196,81,.28)}}
+  .ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .ch .heroic{font-size:11px;color:var(--gold);border:1px solid rgba(245,196,81,.4);
+    background:rgba(245,196,81,.08);border-radius:6px;padding:1px 7px;font-weight:700;}
+  .ch h4{margin:0;font-size:16px;flex:1;min-width:180px;}
+  .ch .clear{font-size:11px;color:var(--muted);}
+  .ch .clear.ok{color:var(--green);}
+
+  .analogy{background:linear-gradient(90deg,rgba(166,120,255,.12),rgba(77,163,255,.05));
+    border:1px solid rgba(166,120,255,.28);border-radius:10px;padding:9px 12px;
+    font-size:12.8px;color:#cfd9f0;margin-bottom:10px;}
+  .analogy b{color:var(--purple);margin-right:4px;}
+
+  .cols{display:grid;grid-template-columns:1.2fr 1fr 1.05fr;gap:12px;}
+  .cell{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+  .cell h5{margin:0 0 5px;font-size:11px;color:var(--muted);letter-spacing:.6px;}
+  .cell p{margin:0;font-size:12.7px;color:#d7e0f2;}
+  .cell ul,.cell ol{margin:0;padding-left:16px;font-size:12.5px;line-height:1.85;color:#d7e0f2;}
+  .cell li::marker{color:var(--lc);}
+
+  .xblock{margin-top:10px;border:1px solid var(--line);border-radius:10px;
+    background:rgba(255,255,255,.02);padding:10px 12px;}
+  .xblock h5{margin:0 0 6px;font-size:11px;color:var(--lc);letter-spacing:.6px;}
+  .xblock ol,.xblock ul{margin:0;padding-left:17px;font-size:12.5px;line-height:1.85;color:#d7e0f2;}
+  .xblock li::marker{color:var(--lc);}
+  .xeg{margin-top:10px;border:1px dashed var(--line);border-radius:10px;background:rgba(77,163,255,.03);overflow:hidden;}
+  .xeg summary{padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--blue);cursor:pointer;}
+  .xeg .inner{padding:0 12px 10px;font-size:12.5px;color:#d7e0f2;}
+  .xeg .q{margin:0 0 6px;padding:7px 10px;border-left:3px solid var(--lc);background:rgba(255,255,255,.03);border-radius:0 7px 7px 0;}
+  .xeg ol{margin:0;padding-left:17px;line-height:1.85;}
+
+  .quizbox{margin-top:12px;border:1px solid var(--line);border-radius:12px;
+    background:rgba(77,163,255,.04);padding:12px 14px;}
+  .quizbox .qh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--blue);font-weight:700;}
+  .quizbox .qh span{font-size:10px;color:var(--muted);font-weight:400;margin-left:auto;}
+  .quizbox .qq{margin:7px 0 9px;font-size:13.5px;color:var(--ink);}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  .opt{text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    border-radius:9px;padding:8px 11px;font-size:12.8px;cursor:pointer;transition:.15s;}
+  .opt:hover{border-color:var(--blue);}
+  .opt.right{background:rgba(61,220,151,.14);border-color:var(--green);color:var(--green);}
+  .opt.wrong{background:rgba(255,93,108,.13);border-color:var(--red);color:var(--red);}
+  .opt:disabled{cursor:default;}
+  .fb{display:none;margin-top:9px;font-size:12.5px;border-radius:8px;padding:8px 10px;line-height:1.7;}
+  .fb.show{display:block;}
+  .fb.ok{background:rgba(61,220,151,.1);color:#a9f0cf;border:1px solid rgba(61,220,151,.3);}
+  .fb.no{background:rgba(255,93,108,.1);color:#ffc4ca;border:1px solid rgba(255,93,108,.3);}
+  .fb button{margin-left:8px;background:transparent;border:1px solid currentColor;color:inherit;
+    border-radius:7px;padding:2px 9px;font-size:11px;cursor:pointer;}
+
+  .result{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:18px 20px;box-shadow:var(--shadow);font-size:13px;color:var(--muted);}
+  .result b{color:var(--gold);}
+
+  .foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);}
+
+  @media (max-width:900px){
+    .lanes,.panic,.cols,.opts{grid-template-columns:1fr;}
+    .progress{display:none;}
+    .hero{padding:26px 20px;}
+    .hero h1{font-size:24px;}
+    .wrap{padding:16px 14px 70px;}
+    .top{padding:8px 12px;gap:8px;}
+    .logo{font-size:13px;}
+    .rank{font-size:11px;padding:3px 8px;}
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><b>KPL</b>峡谷数学特训营</div>
+  <div class="progress">
+    <div class="bar"><i id="pbar"></i></div>
+    <span id="ptext">熟练度 0 / 29</span>
+  </div>
+  <span class="rank" id="rank">青铜</span>
+  <button class="reset" id="reset">重置</button>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="kicker">HONOR OF MATH · 数学一特训</div>
+    <h1>用王者荣耀，<em>打通数学一</em></h1>
+    <p>把 29 个考点当成 29 位英雄：先用峡谷里的场景理解原理，再看必背面板和连招步骤，最后立刻打一场「学完即练」。全部通关，目标 120 分。</p>
+    <div class="pills">
+      <span>29 位英雄</span><span>29 场连招考核</span><span>4 条分路</span><span>段位实时结算</span>
+    </div>
+    <a class="go" href="#lanes">进入峡谷</a>
+  </section>
+
+  <h2 class="sec" id="lanes">选择你的分路</h2>
+  <p class="sub">四条分路对应四块内容。建议从对抗路开始，先学极限和积分，再去中路和野区。</p>
+  <div class="lanes">
+    <a class="lane" style="--lc:var(--lane1)" href="#lane-top">
+      <div class="num">对抗路 · 10 位英雄</div>
+      <h4>高数 · 一元</h4>
+      <p>极限、导数、积分、微分方程。对线基本功，决定你能不能稳住。</p>
+    </a>
+    <a class="lane" style="--lc:var(--lane2)" href="#lane-mid">
+      <div class="num">中路 · 9 位英雄</div>
+      <h4>高数 · 多元与级数</h4>
+      <p>偏导、重积分、曲线曲面、级数。团战爆发，数一的拉分点。</p>
+    </a>
+    <a class="lane" style="--lc:var(--lane3)" href="#lane-bot">
+      <div class="num">发育路 · 5 位英雄</div>
+      <h4>线性代数</h4>
+      <p>行列式、秩、方程组、特征值、二次型。后期核心，稳定拿分。</p>
+    </a>
+    <a class="lane" style="--lc:var(--lane4)" href="#lane-jungle">
+      <div class="num">打野 · 5 位英雄</div>
+      <h4>概率统计</h4>
+      <p>分布、数字特征、抽样、估计。节奏位，题型固定好上手。</p>
+    </a>
+  </div>
+
+  <div class="panic">
+    <div class="pcard"><b>开局思路</b><p>先看「峡谷类比」建立直觉，再看公式。看不懂公式就回到类比。</p></div>
+    <div class="pcard"><b>连招原则</b><p>每个考点只背 2~3 个结论、一套三步操作，不贪多。</p></div>
+    <div class="pcard"><b>学完即练</b><p>每张卡下方立刻做一道题，答对才算「击杀」，计入熟练度。</p></div>
+  </div>
+
+  <div id="content"></div>
+
+  <div class="result" id="result">
+    <b>结算面板：</b>当前熟练度 <span id="rnum">0</span> / 29。答对 29 题晋升 <b>王者</b>；答错的题可以点「重做」再打一次。
+  </div>
+
+  <div class="foot">
+    说明：本页借用王者荣耀中的通用游戏概念（分路、连招、经济、装备等）做类比，帮助建立直觉，与游戏官方无关，不使用任何游戏素材。数学内容依据数学一考纲与历年真题题型整理；题目为真题题型改编，用于训练方法。
+  </div>
+</div>
+
+<script src="extra.js"></script>
+<script src="extra-deep.js"></script>
+<script src="extra-deep-g2.js"></script>
+<script src="extra-deep-x.js"></script>
+<script src="extra-deep-h.js"></script>
+<script>
+const LANES = [
+  {key:'top', name:'对抗路 · 高数一元', desc:'极限、导数、积分、微分方程', color:'var(--lane1)', ids:['h1','h2','h3','h4','h5','h6','h7','h8','h9','h10']},
+  {key:'mid', name:'中路 · 高数多元与级数', desc:'偏导、重积分、曲线曲面、级数', color:'var(--lane2)', ids:['h11','h12','h13','h14','h15','h16','h17','h18','h19']},
+  {key:'bot', name:'发育路 · 线性代数', desc:'行列式、秩、方程组、特征值、二次型', color:'var(--lane3)', ids:['x1','x2','x3','x4','x5']},
+  {key:'jungle', name:'打野 · 概率统计', desc:'分布、数字特征、抽样、估计', color:'var(--lane4)', ids:['p1','p2','p3','p4','p5']}
+];
+
+const CARDS = [
+  {id:'h1', lane:'top', hero:'残血收割', t:'极限七种未定式',
+   hook:'敌人血量无限接近 0 但不等于 0，这就是 x→0；你要算的是这一刀最终能打掉多少——极限。',
+   p:'先判断是哪一种未定式，再化简。乘除因子可用等价无穷小，加减项先通分或用泰勒，洛必达只做最后补刀。',
+   f:['0/0：乘除因子换等价无穷小','1^∞：e^{lim v(u−1)}','∞/∞：同除最高阶抓大头'],
+   s:['代入判断类型','通分、有理化、换等价','泰勒展开到同阶，最后才洛必达'],
+   q:'lim(x→0) (1−cos x)/x² 等于？', o:['0','1/2','1','2'], a:1, e:'1−cos x ~ x²/2，所以极限是 1/2。'},
+
+  {id:'h2', lane:'top', hero:'兵线运营', t:'数列极限与定积分定义',
+   hook:'兵线是一波一波来的，是离散的，不能像英雄移动那样求导。',
+   p:'n 项和想办法提出 1/n，把第 k 项写成 k/n 的函数，就变成定积分；递推式先证明单调有界，再设极限解方程。',
+   f:['lim(1/n)Σf(k/n)=∫₀¹f(x)dx','夹逼：两端同极限','递推：设极限 A，解 A=f(A)'],
+   s:['判断是 n 项和还是递推','n 项和凑 1/n 与 k/n','递推先证收敛再解极限'],
+   q:'lim(n→∞)(1/n)Σsin(kπ/n) 等于？', o:['0','1','2/π','π/2'], a:2, e:'对应 ∫₀¹sin(πx)dx，原函数 −cos(πx)/π，代入得 2/π。'},
+
+  {id:'h3', lane:'top', hero:'移速面板', t:'导数定义与可导判定',
+   hook:'面板上的「当前移速」就是位置对时间的导数，是这一瞬间的变化率。',
+   p:'平均变化率取极限得瞬时变化率。分段点要分别算左右导数；可导一定连续，连续不一定可导。',
+   f:['f′(x₀)=lim [f(x₀+h)−f(x₀)]/h','可导 ⇔ 左右导数存在且相等','可导 ⇒ 连续'],
+   s:['在分段点写增量比','分别算左导数和右导数','相等才可导'],
+   q:'f(x)=|x| 在 x=0 处？', o:['可导','连续但不可导','不连续','无定义'], a:1, e:'左导数为 −1，右导数为 1，不相等，所以连续但不可导。'},
+
+  {id:'h4', lane:'top', hero:'连招顺序', t:'求导四件套',
+   hook:'复合求导像连招：先外后内，一层层乘上去，顺序错了伤害打不满。',
+   p:'复合用链式法则；隐函数两边对 x 求导再解出 y′；参数方程用 y′(t)/x′(t)；幂指函数取对数或写成 e^{v ln u}。',
+   f:['{f[g(x)]}′=f′(g)g′','参数：dy/dx=y′(t)/x′(t)','幂指：u^v=e^{v ln u}'],
+   s:['先识别结构','套对应求导法则','参数方程二阶导再除以 x′(t)'],
+   q:'x=t²，y=t³，t=1 时 dy/dx 等于？', o:['2/3','3/2','1','3'], a:1, e:'dy/dt=3t²，dx/dt=2t，相除得 3t/2，代入 t=1 得 3/2。'},
+
+  {id:'h5', lane:'top', hero:'平均经济', t:'中值定理与辅助函数',
+   hook:'开局到 10 分钟的平均经济增速，必然等于某一瞬间的瞬时增速，这就是拉格朗日。',
+   p:'证明题的套路：把结论改写成「某个函数导数为 0」，构造辅助函数，验证两端点相等，再用罗尔。',
+   f:['罗尔：闭连续、开可导、端点相等 ⇒ f′(ξ)=0','拉格朗日：f(b)−f(a)=f′(ξ)(b−a)','要证 f′(ξ)=k，取 F=f−kx'],
+   s:['移项凑成 F′(ξ)=0','反推原函数 F','验证端点后用罗尔'],
+   q:'使用罗尔定理必须满足的条件是？', o:['函数单调','端点函数值相等','二阶可导','极限为 0'], a:1, e:'罗尔三条件：闭区间连续、开区间可导、两端点函数值相等。'},
+
+  {id:'h6', lane:'top', hero:'经济曲线', t:'单调、极值、凹凸',
+   hook:'经济领先时曲线在上坡，被反超时在下坡，坡顶就是极大值点。',
+   p:'f′ 的符号决定增减和极值，f″ 的符号决定凹凸和拐点。先求定义域，再列表判号。',
+   f:['f′>0 增，f′<0 减','f′ 由正变负为极大','f″>0 凹，变号为拐点'],
+   s:['求定义域','求 f′、f″ 并因式分解','列表判号写结论'],
+   q:'f(x)=x²−2x 的极小值点是？', o:['x=0','x=1','x=2','x=−1'], a:1, e:'f′=2x−2，令其为 0 得 x=1，且为极小值点。'},
+
+  {id:'h7', lane:'top', hero:'对局回放', t:'不定积分三大法',
+   hook:'知道每一秒的经济增速，倒推总经济，就是不定积分；+C 是因为开局经济未知。',
+   p:'三招：凑微分、换元、分部。所有技巧都是把式子变成基本积分表里的样子。',
+   f:['∫xⁿdx=xⁿ⁺¹/(n+1)+C','2x dx=d(x²)','∫u dv=uv−∫v du'],
+   s:['先查基本积分表','能凑成 f(φ)φ′ 就凑微分','两类函数相乘用分部'],
+   q:'∫2x·e^(x²)dx 等于？', o:['e^(x²)+C','2e^(x²)+C','x²e^(x²)+C','e^(2x)+C'], a:0, e:'把 2x dx 凑成 d(x²)，∫eᵘdu=eᵘ+C，回代得 e^(x²)+C。'},
+
+  {id:'h8', lane:'top', hero:'总伤害结算', t:'定积分与对称性',
+   hook:'把每一帧的伤害累加起来，就是定积分；对称阵容里，正负伤害会互相抵消。',
+   p:'牛顿-莱布尼茨：找原函数算 F(b)−F(a)。计算前先看对称区间和奇偶性，能抵消一半。',
+   f:['∫ₐᵇf(x)dx=F(b)−F(a)','奇函数在 [−a,a] 积分为 0','偶函数为 2∫₀ᵃ'],
+   s:['看区间对称与奇偶','拆项抵消','求原函数代上下限'],
+   q:'∫₋₁¹ x³dx 等于？', o:['0','2/3','1/2','1'], a:0, e:'x³ 是奇函数，对称区间积分为 0。'},
+
+  {id:'h9', lane:'top', hero:'大招范围', t:'定积分应用与反常积分',
+   hook:'英雄原地转圈扫过的体积，就是曲线绕轴旋转的体积 π∫f²dx。',
+   p:'先画图找交点，选积分变量写微元，再积分。反常积分先判瑕点和无穷限，拆段后每段收敛才算收敛。',
+   f:['绕 x 轴：V=π∫f²dx','绕 y 轴：V=2π∫xf dx','∫₁^∞dx/x^p 收敛 ⇔ p>1'],
+   s:['画图找边界','写面积或体积微元','积分并代入上下限'],
+   q:'y=x² 在 [0,1] 上绕 x 轴旋转的体积是？', o:['π/3','π/4','π/5','π/2'], a:2, e:'V=π∫₀¹x⁴dx=π/5。'},
+
+  {id:'h10', lane:'top', hero:'成长曲线', t:'一阶与二阶常系数微分方程',
+   hook:'已知英雄属性随时间的变化规律，求属性本身，就是解微分方程。',
+   p:'一阶线性套积分因子；二阶常系数先解特征方程写齐次通解，再按右端项设特解。右端 λ 是特征根时要共振乘 x。',
+   f:['y′+Py=Q：y=e^{−∫P}(∫Qe^{∫P}dx+C)','r₁≠r₂：C₁e^{r₁x}+C₂e^{r₂x}','右端 e^{λx}P：特解 x^k e^{λx}Q'],
+   s:['识别类型或特征根','写齐次通解','设特解并待定系数'],
+   q:'y″−3y′+2y=eˣ 的特解应设为？', o:['Aeˣ','Axeˣ','Ax²eˣ','Ae^{2x}'], a:1, e:'特征根为 1、2，λ=1 是单根，发生共振，要多乘一个 x，设 Axeˣ。'},
+
+  {id:'h11', lane:'mid', hero:'地图意识', t:'向量、平面与直线',
+   hook:'地图里的墙是平面，法向量是垂直于墙的箭头；技能弹道是直线。',
+   p:'平面用点法式，直线用点向式。判断平行垂直、求夹角，全部转成向量运算：点积管角度，叉积管面积。',
+   f:['平面：n·(r−r₀)=0，n=(A,B,C)','直线：(x−x₀)/l=(y−y₀)/m=(z−z₀)/n','线面角：sinθ=|n·s|/(|n||s|)'],
+   s:['找法向量或方向向量','套点法式或点向式','位置关系看向量平行垂直'],
+   q:'平面 2x−y+3z=1 的法向量是？', o:['(2,−1,3)','(2,1,3)','(1,−1,1)','(2,−1,−3)'], a:0, e:'平面 Ax+By+Cz=D 的法向量就是系数 (A,B,C)。'},
+
+  {id:'h12', lane:'mid', hero:'双属性面板', t:'偏导、可微与复合隐函数',
+   hook:'只调攻击、不动物抗，看伤害怎么变，这就是对攻击求偏导。',
+   p:'偏导存在不代表可微。复合函数画变量树，每条路径相乘、同层相加；隐函数用 zₓ=−Fₓ/F_z。',
+   f:['zₓ 时把 y 看成常数','z=f(u,v)：zₓ=f_u uₓ+f_v vₓ','F(x,y,z)=0：zₓ=−Fₓ/F_z'],
+   s:['冻结其他变量','沿变量树相乘相加','隐函数套公式'],
+   q:'z=x²y，则 zₓ 等于？', o:['x²','2xy','2x','x²y'], a:1, e:'对 x 求偏导时 y 视为常数，x² 求导得 2x，乘 y 得 2xy。'},
+
+  {id:'h13', lane:'mid', hero:'刷野路线', t:'方向导数、梯度与多元极值',
+   hook:'梯度指向野区里经济涨得最快的方向，方向导数是某条具体路线的收益。',
+   p:'方向导数等于梯度点乘单位方向向量。极值用 AC−B² 判别，条件极值用拉格朗日乘数法。',
+   f:['∂f/∂l=grad f·e_l','AC−B²>0 有极值（A>0 极小）','L=f+λφ，各偏导为 0'],
+   s:['求梯度并单位化方向','点积得方向导数','驻点判别或拉格朗日'],
+   q:'梯度所指的方向是？', o:['函数值下降最快','函数值上升最快','等高线方向','任意方向'], a:1, e:'梯度方向是函数值增加最快的方向，模长是最大变化率。'},
+
+  {id:'h14', lane:'mid', hero:'AOE 伤害', t:'二重积分',
+   hook:'大招覆盖一片圆形区域，总伤害就是把每个小格的伤害加起来。',
+   p:'画区域、选坐标系、定积分次序。圆域、环域、扇形优先极坐标；对称性先抵消。',
+   f:['极坐标：dxdy=r dr dθ','x=r cosθ，y=r sinθ','关于 y 轴对称，奇函数部分为 0'],
+   s:['画区域写边界','选先积变量','圆域换极坐标并定 r 的范围'],
+   q:'极坐标下 dxdy 等于？', o:['dr dθ','r dr dθ','r² dr dθ','sinθ dr dθ'], a:1, e:'极坐标的雅可比是 r，所以 dxdy=r dr dθ。'},
+
+  {id:'h15', lane:'mid', hero:'立体大招', t:'三重积分',
+   hook:'有些大招是球形立体伤害，要把空间里每一小块的伤害都加起来。',
+   p:'含 x²+y² 用柱坐标，含 x²+y²+z² 用球坐标；投影穿线定上下限。',
+   f:['柱坐标：dV=r dr dθ dz','球坐标：dV=r²sinφ dr dφ dθ','截面法：先二后一'],
+   s:['判断区域形状','选坐标系','投影穿线定限积分'],
+   q:'球坐标的体积元 dV 等于？', o:['r dr dφ dθ','r²sinφ dr dφ dθ','r² dr dφ dθ','sinφ dr dφ dθ'], a:1, e:'球坐标雅可比是 r²sinφ，所以 dV=r²sinφ dr dφ dθ。'},
+
+  {id:'h16', lane:'mid', hero:'绕后包抄', t:'曲线积分与格林公式',
+   hook:'沿敌方野区边界绕一圈感受到的旋转强度，等于内部所有小漩涡之和。',
+   p:'闭曲线用格林公式，L 必须取正向；非闭曲线补线成闭；区域内有奇点要挖洞。',
+   f:['∮Pdx+Qdy=∬(Qₓ−P_y)dxdy','正向为逆时针','路径无关：Qₓ=P_y'],
+   s:['判断第一类还是第二类','闭曲线用格林','非闭曲线补线后减补线'],
+   q:'格林公式把曲线积分转化成了？', o:['定积分','二重积分','三重积分','曲面积分'], a:1, e:'格林公式把平面闭曲线积分转化为区域上的二重积分。'},
+
+  {id:'h17', lane:'mid', hero:'泉水流量', t:'曲面积分与高斯公式',
+   hook:'从封闭泉水池表面流出的总水量，等于池内所有泉眼出水量的总和。',
+   p:'闭曲面用高斯公式，曲面取外侧；散度表示源头强度；非闭曲面补面后再用。',
+   f:['∯Pdydz+Qdzdx+Rdxdy=∭(Pₓ+Q_y+R_z)dV','散度 div F=Pₓ+Q_y+R_z','高斯要求取外侧'],
+   s:['确认闭曲面与方向','计算散度','化为三重积分'],
+   q:'高斯公式中的被积函数是？', o:['旋度','散度','梯度','行列式'], a:1, e:'高斯公式把通量化为散度的三重积分。'},
+
+  {id:'h18', lane:'mid', hero:'无限兵线', t:'级数判敛与收敛域',
+   hook:'兵线无穷无尽，你要判断的是：全部吃完的总经济会不会爆表。',
+   p:'正项级数先看通项是否趋于 0，再比阶；含阶乘用比值，含 n 次方用根值；交错级数用莱布尼茨；幂级数端点单独判。',
+   f:['Σ1/n^p 收敛 ⇔ p>1','比值 ρ<1 收敛，ρ>1 发散','莱布尼茨：uₙ 单调递减趋于 0'],
+   s:['通项是否趋于 0','等价找阶与 p 级数比较','比值、根值或莱布尼茨'],
+   q:'Σ1/n^p 收敛的条件是？', o:['p>0','p>1','p<1','p≥0'], a:1, e:'p 级数在 p>1 时收敛，p≤1 时发散。'},
+
+  {id:'h19', lane:'mid', hero:'装备成长', t:'幂级数求和与展开',
+   hook:'每件装备提供一份加成，无穷多件叠加就是幂级数；求和就是算出总加成。',
+   p:'求和先求导或先积分，把系数凑成几何级数，再还原；展开从已知公式做替换、求导或积分。',
+   f:['Σxⁿ=1/(1−x)，|x|<1','Σnxⁿ⁻¹=1/(1−x)²','Σxⁿ/n=−ln(1−x)'],
+   s:['凑成标准幂级数','含 n 先积分，含 1/n 先求导','用几何级数求和后还原'],
+   q:'Σxⁿ（|x|<1）等于？', o:['1/(1−x)','1/(1−x)²','ln(1−x)','eˣ'], a:0, e:'这是首项为 1、公比为 x 的几何级数，和为 1/(1−x)。'},
+
+  {id:'x1', lane:'bot', hero:'阵容价值', t:'行列式与矩阵核心公式',
+   hook:'行列式是一个数，代表阵容整体强度；为 0 说明阵容被完全克制，无法翻盘（不可逆）。',
+   p:'用性质化三角形，或按零多的行列展开。含参数先提公因子；|A*|、特征值之积可以互相转化。',
+   f:['|kA|=kⁿ|A|，|AB|=|A||B|','|A*|=|A|^{n−1}','特征值之积=|A|'],
+   s:['观察行和、爪型、范德蒙德','初等变换造零','按零多的行列展开'],
+   q:'3 阶矩阵 |A|=2，则 |A*| 等于？', o:['2','4','8','1'], a:1, e:'|A*|=|A|^{n−1}=2²=4。'},
+
+  {id:'x2', lane:'bot', hero:'英雄池', t:'秩与初等变换',
+   hook:'英雄池的「秩」是你真正能 carry 的英雄数量，不是列表里有多少个。',
+   p:'化行阶梯，非零行数就是秩。秩决定方程组解的情况、向量相关性和矩阵可逆性。',
+   f:['初等行变换不改变秩','r(A)=r(Aᵀ)=r(AᵀA)','A 可逆 ⇔ r(A)=n'],
+   s:['化行阶梯形','数非零行','含参数时讨论使某行全零的取值'],
+   q:'3 阶矩阵 r(A)=2，Ax=0 的基础解系含几个向量？', o:['0','1','2','3'], a:1, e:'自由变量个数 n−r=3−2=1。'},
+
+  {id:'x3', lane:'bot', hero:'团战配合', t:'线性方程组解的结构',
+   hook:'每个未知数是一名队友的输出，每个方程是一条配合要求，要判断这套阵容能不能打赢。',
+   p:'比较 r(A) 与 r(A|b)：不相等无解；相等且等于 n 唯一解；小于 n 无穷多解。通解等于特解加齐次通解。',
+   f:['有解 ⇔ r(A)=r(A|b)','唯一解 ⇔ r(A)=r(A|b)=n','无穷多解 ⇔ r<n，自由变量 n−r 个'],
+   s:['写增广矩阵','化行最简形','判秩、选自由变量写通解'],
+   q:'Ax=b 有解的充要条件是？', o:['r(A)=n','r(A)=r(A|b)','|A|≠0','r(A)<n'], a:1, e:'系数矩阵的秩等于增广矩阵的秩时，方程组有解。'},
+
+  {id:'x4', lane:'bot', hero:'本命英雄', t:'特征值与相似对角化',
+   hook:'特征向量是被矩阵作用后方向不变、只改长度的向量，就像本命英雄怎么改版都还是那个打法。',
+   p:'解 |λE−A|=0 得特征值，再解 (λE−A)x=0 得特征向量。可对角化等价于有 n 个线性无关的特征向量。',
+   f:['特征值之积=|A|，之和=tr(A)','可对角化 ⇔ Σ几何重数=n','实对称矩阵必可正交对角化'],
+   s:['求特征多项式','求特征值和特征向量','重根做施密特正交化'],
+   q:'3 阶矩阵特征值为 1,2,3，则 |A| 等于？', o:['0','6','5','1'], a:1, e:'行列式等于特征值之积 1×2×3=6。'},
+
+  {id:'x5', lane:'bot', hero:'出装联动', t:'二次型与正定性',
+   hook:'二次型是装备之间的联动加成：平方项是单件属性，交叉项是两件装备的配合。',
+   p:'交叉项系数除以 2 写进对称矩阵。正定看所有顺序主子式大于 0，或所有特征值大于 0。',
+   f:['f=xᵀAx，A 对称','正定 ⇔ 顺序主子式全>0','合同 ⇔ 正负惯性指数相同'],
+   s:['写出对称矩阵 A','算顺序主子式或特征值','判断正定或化标准形'],
+   q:'二次型正定的判别方法是？', o:['迹大于 0','顺序主子式全大于 0','行列式大于 0','秩等于 n'], a:1, e:'正定的充要条件是所有顺序主子式都大于 0。'},
+
+  {id:'p1', lane:'jungle', hero:'猜分路', t:'全概率与贝叶斯',
+   hook:'不知道对面是谁，但知道各分路出现的概率和表现，先按概率加权，再反推——全概率与贝叶斯。',
+   p:'按原因划分用全概率；已知结果反推原因用贝叶斯。原因组必须互斥且完备。',
+   f:['P(B)=ΣP(Aᵢ)P(B|Aᵢ)','P(Aᵢ|B)=P(Aᵢ)P(B|Aᵢ)/P(B)','独立：P(AB)=P(A)P(B)'],
+   s:['设事件并划分原因','由因求果用全概率','由果求因用贝叶斯'],
+   q:'全概率公式是？', o:['P(B)=ΣP(Aᵢ)P(B|Aᵢ)','P(B)=P(A)P(B|A)','P(A|B)=P(B|A)','P(AB)=P(A)+P(B)'], a:0, e:'全概率公式按完备事件组把 P(B) 分解后求和。'},
+
+  {id:'p2', lane:'jungle', hero:'暴击浮动', t:'一维随机变量与常见分布',
+   hook:'暴击伤害有高有低，分布函数就是「伤害不超过某个值」的累计概率。',
+   p:'用总积分为 1 定常数，分段积分求分布函数，概率用 F 的差；正态分布标准化后查表。',
+   f:['∫f(x)dx=1','P(a<X≤b)=F(b)−F(a)','正态：Φ((x−μ)/σ)'],
+   s:['定常数','分段积分求 F','算概率或标准化'],
+   q:'X~N(0,1)，P(X≤0) 等于？', o:['0','1/2','1','1/4'], a:1, e:'标准正态分布关于 0 对称，所以小于等于 0 的概率是 1/2。'},
+
+  {id:'p3', lane:'jungle', hero:'双属性联动', t:'二维随机变量与独立性',
+   hook:'同时看攻击和暴击，就是二维随机变量；只看其中一个，就是边缘分布。',
+   p:'联合密度积分求边缘；独立看联合是否等于两个边缘的乘积；条件密度等于联合除以边缘。',
+   f:['f_X(x)=∫f(x,y)dy','独立 ⇔ f(x,y)=f_X(x)f_Y(y)','f_{Y|X}=f/f_X'],
+   s:['画联合区域定常数','求边缘密度','判断独立或求条件密度'],
+   q:'随机变量 X、Y 独立的等价条件是？', o:['Cov(X,Y)=0','f(x,y)=f_X(x)f_Y(y)','E(XY)=0','X、Y 同分布'], a:1, e:'联合密度等于两个边缘密度之积，是独立性的定义。'},
+
+  {id:'p4', lane:'jungle', hero:'期望输出', t:'期望、方差、协方差',
+   hook:'期望是平均输出，方差是输出稳不稳定，Cov 衡量两名英雄是否同涨同跌。',
+   p:'先用线性性质拆开；只有独立时才能把乘积的期望拆开。方差用 E(X²)−(EX)² 最常用。',
+   f:['E(aX+bY)=aEX+bEY','D(X)=E(X²)−(EX)²','Cov=E(XY)−EX·EY'],
+   s:['求分布或边缘','用线性性质化简','代入方差协方差公式'],
+   q:'X~N(0,1)，E(X²) 等于？', o:['0','1','2','1/2'], a:1, e:'E(X²)=D(X)+(EX)²=1+0=1。'},
+
+  {id:'p5', lane:'jungle', hero:'战绩采样', t:'抽样分布与参数估计',
+   hook:'用最近 10 场战绩估计真实水平，就是参数估计；最大似然是「最可能产生这组战绩的水平」。',
+   p:'三大抽样分布由正态构造；矩估计令样本矩等于总体矩；最大似然写 L、取对数、求导令零。',
+   f:['(n−1)S²/σ² ~ χ²(n−1)','√n(X̄−μ)/S ~ t(n−1)','MLE：lnL 求导等于 0'],
+   s:['识别统计量结构','矩估计列方程','似然取对数求导'],
+   q:'X~E(λ)，λ 的最大似然估计是？', o:['x̄','1/x̄','2x̄','1/(2x̄)'], a:1, e:'lnL=n lnλ−λΣxᵢ，求导令零得 λ̂=n/Σxᵢ=1/x̄。'}
+];
+
+const KEY = 'ky_math1_wangzhe_v1';
+let solved = {};
+try{ solved = JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ solved = {}; }
+
+/* 渲染分路与卡片 */
+const content = document.getElementById('content');
+function renderExtra(e){
+  if(!e) return '';
+  let s = '<div class="xblock"><h5>小学生版 · 一步一步来</h5><ol>'+e.slow.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
+  s += '<div class="xblock"><h5>技巧锦囊</h5><ul>'+e.tips.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+  if(e.eg){
+    s += '<details class="xeg"><summary>再来一题 · 慢动作拆解</summary><div class="inner">'+
+         '<p class="q">'+e.eg.q+'</p><ol>'+e.eg.a.map(x=>'<li>'+x+'</li>').join('')+'</ol></div></details>';
+  }
+  return s;
+}
+let html = '';
+LANES.forEach(lane=>{
+  html += '<section class="lane-sec" data-lane="'+lane.key+'">';
+  html += '<div class="lanebar" id="lane-'+lane.key+'" style="--lc:'+lane.color+'">'+
+          '<h3>'+lane.name+'</h3><span class="tag">'+lane.ids.length+' 位英雄</span><span class="line"></span></div>';
+  html += '<p class="sub">'+lane.desc+'</p>';
+  lane.ids.forEach(id=>{
+    const c = CARDS.find(x=>x.id===id);
+    const done = !!solved[id];
+    html += '<article class="card" id="c-'+c.id+'" style="--lc:'+lane.color+'">';
+    html += '<div class="ch"><span class="heroic">'+c.hero+'</span><h4>'+c.t+'</h4>'+
+            '<span class="clear '+(done?'ok':'')+'" id="cl-'+c.id+'">'+(done?'已通关':'未通关')+'</span></div>';
+    html += '<div class="analogy"><b>峡谷类比</b>'+c.hook+'</div>';
+    html += '<div class="cols">';
+    html += '<div class="cell"><h5>技能原理</h5><p>'+c.p+'</p></div>';
+    html += '<div class="cell"><h5>必背面板</h5><ul>'+c.f.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+    html += '<div class="cell"><h5>连招步骤</h5><ol>'+c.s.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
+    html += '</div>';
+    const EXW = (window.MATH_EXTRA||{});
+    html += renderExtra((EXW.h||{})[c.id] || (EXW.hx||{})[c.id] || (EXW.hp||{})[c.id]);
+    html += '<div class="quizbox" data-id="'+c.id+'">';
+    html += '<div class="qh">学完即练 · 连招考核<span>答对计入熟练度</span></div>';
+    html += '<p class="qq">'+c.q+'</p><div class="opts">';
+    c.o.forEach((o,i)=>{
+      html += '<button class="opt" data-opt="'+i+'">'+String.fromCharCode(65+i)+'. '+o+'</button>';
+    });
+    html += '</div><div class="fb" id="fb-'+c.id+'"></div>';
+    html += '</div></article>';
+  });
+  html += '</section>';
+});
+content.innerHTML = html;
+
+/* 答题逻辑 */
+const TOTAL = CARDS.length;
+function updateTop(){
+  const n = Object.keys(solved).length;
+  document.getElementById('ptext').textContent = '熟练度 ' + n + ' / ' + TOTAL;
+  document.getElementById('pbar').style.width = (n/TOTAL*100) + '%';
+  document.getElementById('rnum').textContent = n;
+  let rank = '青铜';
+  if(n >= 29) rank = '王者';
+  else if(n >= 24) rank = '星耀';
+  else if(n >= 18) rank = '钻石';
+  else if(n >= 12) rank = '铂金';
+  else if(n >= 6) rank = '黄金';
+  else if(n >= 1) rank = '白银';
+  document.getElementById('rank').textContent = rank;
+  CARDS.forEach(c=>{
+    const el = document.getElementById('cl-'+c.id);
+    if(!el) return;
+    el.textContent = solved[c.id] ? '已通关' : '未通关';
+    el.classList.toggle('ok', !!solved[c.id]);
+  });
+}
+updateTop();
+
+document.querySelectorAll('.quizbox').forEach(box=>{
+  const id = box.dataset.id;
+  const c = CARDS.find(x=>x.id===id);
+  const fb = document.getElementById('fb-'+id);
+  const opts = Array.from(box.querySelectorAll('.opt'));
+  function lock(){ opts.forEach(o=>o.disabled = true); }
+  if(solved[id]) lock();
+  opts.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(btn.disabled) return;
+      const pick = Number(btn.dataset.opt);
+      if(pick === c.a){
+        btn.classList.add('right');
+        fb.className = 'fb show ok';
+        fb.innerHTML = '<b>击杀成功。</b>' + c.e;
+        lock();
+        solved[id] = 1;
+        localStorage.setItem(KEY, JSON.stringify(solved));
+        updateTop();
+      } else {
+        btn.classList.add('wrong');
+        const rightBtn = opts[c.a];
+        rightBtn.classList.add('right');
+        fb.className = 'fb show no';
+        fb.innerHTML = '<b>被反杀。</b>正确答案是 ' + String.fromCharCode(65+c.a) + '。' + c.e +
+                       '<button data-retry="'+id+'">重做</button>';
+        lock();
+        fb.querySelector('[data-retry]').addEventListener('click', ()=>{
+          opts.forEach(o=>{ o.disabled = false; o.classList.remove('right','wrong'); });
+          fb.className = 'fb';
+          fb.innerHTML = '';
+        });
+      }
+    });
+  });
+});
+
+document.getElementById('reset').addEventListener('click', ()=>{
+  if(!confirm('确定清空所有熟练度记录吗？')) return;
+  solved = {};
+  localStorage.removeItem(KEY);
+  document.querySelectorAll('.quizbox').forEach(box=>{
+    box.querySelectorAll('.opt').forEach(o=>{ o.disabled = false; o.classList.remove('right','wrong'); });
+    const fb = document.getElementById('fb-'+box.dataset.id);
+    fb.className = 'fb'; fb.innerHTML = '';
+  });
+  updateTop();
+});
+</script>
+</body>
+</html>
