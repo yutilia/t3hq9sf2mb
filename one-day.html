@@ -152,6 +152,9 @@
   .kcard .tail b{color:var(--c,var(--accent));}
   .kcard .xblock{margin-top:10px;border:1px solid var(--line);border-radius:10px;
     background:#fffdf9;padding:9px 12px;}
+  .why{margin:4px 0 2px;padding:4px 8px;font-size:11.6px;line-height:1.75;color:#6b7280;
+    border-left:2px solid #7dd3fc;background:#f0f9ff;border-radius:0 6px 6px 0;}
+  .why b{color:#0284c7;font-weight:600;}
   .kcard .xblock h5{margin:0 0 6px;font-size:12px;color:var(--c,var(--accent));letter-spacing:.5px;}
   .kcard .xblock ol,.kcard .xblock ul{margin:0;padding-left:18px;}
   .kcard .xblock li{font-size:12.7px;line-height:1.8;color:#374151;}
@@ -450,6 +453,7 @@
 <script src="extra-deep-g2.js"></script>
 <script src="extra-deep-x.js"></script>
 <script src="extra-deep-h.js"></script>
+<script src="why.js"></script>
 <script>
 const SUBJ = {
   gs:{name:'高等数学', color:'var(--gs)', cls:'gs', note:'约 56%，约 82 分'},
@@ -822,6 +826,14 @@ timeline.innerHTML = BLOCKS.map((b,i)=>{
 
 /* ---------- 渲染考点 ---------- */
 const knowledge = document.getElementById('knowledge');
+const WHY = window.FORMULA_WHY || {};
+const seenF = new Set();
+function fmItem(f){
+  let s = '<li>'+f;
+  const w = WHY[f];
+  if(w && !seenF.has(f)){ seenF.add(f); s += '<div class="why"><b>为什么：</b>'+w+'</div>'; }
+  return s+'</li>';
+}
 function renderExtra(e){
   if(!e) return '';
   let s = '<div class="xblock"><h5>小学生版 · 一步一步来</h5><ol>'+e.slow.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
@@ -833,6 +845,7 @@ function renderExtra(e){
   return s;
 }
 let html = '';
+seenF.clear();
 ['gs','xd','gl'].forEach(sk=>{
   const s = SUBJ[sk];
   const list = CARDS.filter(c=>c.subj===sk);
@@ -849,7 +862,7 @@ let html = '';
       html += '<div class="hook"><b>打个比方</b>'+c.hook+'</div>';
       html += '<div class="cols">';
       html += '<div class="cell"><h5>核心原理</h5><p>'+c.p+'</p></div>';
-      html += '<div class="cell"><h5>必背结论</h5><ul>'+c.f.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+      html += '<div class="cell"><h5>必背结论</h5><ul>'+c.f.map(fmItem).join('')+'</ul></div>';
       html += '<div class="cell"><h5>解题步骤</h5><ol>'+c.s.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
       html += '</div>';
       html += '<details><summary>手把手例题（点开看每一步）</summary><div class="ex"><p class="q">'+c.ex.q+'</p><ol>'+c.ex.a.map(x=>'<li>'+x+'</li>').join('')+'</ol></div></details>';

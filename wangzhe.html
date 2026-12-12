@@ -104,6 +104,9 @@
 
   .xblock{margin-top:10px;border:1px solid var(--line);border-radius:10px;
     background:rgba(255,255,255,.02);padding:10px 12px;}
+  .why{margin:4px 0 2px;padding:4px 8px;font-size:11.6px;line-height:1.75;color:#9fb0cc;
+    border-left:2px solid rgba(125,211,252,.5);background:rgba(56,189,248,.06);border-radius:0 6px 6px 0;}
+  .why b{color:#7dd3fc;font-weight:600;}
   .xblock h5{margin:0 0 6px;font-size:11px;color:var(--lc);letter-spacing:.6px;}
   .xblock ol,.xblock ul{margin:0;padding-left:17px;font-size:12.5px;line-height:1.85;color:#d7e0f2;}
   .xblock li::marker{color:var(--lc);}
@@ -219,6 +222,7 @@
 <script src="extra-deep-g2.js"></script>
 <script src="extra-deep-x.js"></script>
 <script src="extra-deep-h.js"></script>
+<script src="why.js"></script>
 <script>
 const LANES = [
   {key:'top', name:'对抗路 · 高数一元', desc:'极限、导数、积分、微分方程', color:'var(--lane1)', ids:['h1','h2','h3','h4','h5','h6','h7','h8','h9','h10']},
@@ -438,6 +442,14 @@ try{ solved = JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ solved =
 
 /* 渲染分路与卡片 */
 const content = document.getElementById('content');
+const WHY = window.FORMULA_WHY || {};
+const seenF = new Set();
+function fmItem(f){
+  let s = '<li>'+f;
+  const w = WHY[f];
+  if(w && !seenF.has(f)){ seenF.add(f); s += '<div class="why"><b>为什么：</b>'+w+'</div>'; }
+  return s+'</li>';
+}
 function renderExtra(e){
   if(!e) return '';
   let s = '<div class="xblock"><h5>小学生版 · 一步一步来</h5><ol>'+e.slow.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
@@ -449,6 +461,7 @@ function renderExtra(e){
   return s;
 }
 let html = '';
+seenF.clear();
 LANES.forEach(lane=>{
   html += '<section class="lane-sec" data-lane="'+lane.key+'">';
   html += '<div class="lanebar" id="lane-'+lane.key+'" style="--lc:'+lane.color+'">'+
@@ -463,7 +476,7 @@ LANES.forEach(lane=>{
     html += '<div class="analogy"><b>峡谷类比</b>'+c.hook+'</div>';
     html += '<div class="cols">';
     html += '<div class="cell"><h5>技能原理</h5><p>'+c.p+'</p></div>';
-    html += '<div class="cell"><h5>必背面板</h5><ul>'+c.f.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+    html += '<div class="cell"><h5>必背面板</h5><ul>'+c.f.map(fmItem).join('')+'</ul></div>';
     html += '<div class="cell"><h5>连招步骤</h5><ol>'+c.s.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
     html += '</div>';
     const EXW = (window.MATH_EXTRA||{});
